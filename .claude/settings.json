@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c \":*)",
+      "Bash(python3 -c \"import sys,json; versions=json.load\\(sys.stdin\\); print\\(''5.x:'', [v for v in versions if v.startswith\\(''5.''\\)]\\); print\\(''Total:'', len\\(versions\\)\\)\")",
+      "Bash(npm install @emailjs/browser)",
+      "Bash(git add src/pages/HomePage.tsx)",
+      "Bash(git commit:*)",
+      "Bash(git push origin main)"
+    ]
+  }
+}
