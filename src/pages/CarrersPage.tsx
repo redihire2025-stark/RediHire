@@ -1,14 +1,15 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { Briefcase, Users, Star } from "lucide-react";
-import JobCard from "./JobCard";
-import CategoryToggle from "./CategoryToggle";
+import { useNavigate } from "react-router-dom";
+import { Briefcase, Users, Star, ChevronLeft, ChevronRight } from "lucide-react";
+import { fetchRedihireJobs } from "../lib/rhireproJobs";
 
 type Job = {
   title: string;
   type: string;
   location: string;
   description: string;
+  applyUrl?: string;
 };
 
 type Category = "technology" | "business" | "publicServices";
@@ -17,29 +18,50 @@ interface CareersPageProps {
   jobOpenings: Record<Category, Job[]>;
 }
 
+const JOBS_PER_PAGE = 10;
+
 const CareersPage: React.FC<CareersPageProps> = ({ }) => {
-  const categories = ["technology", "business", "publicServices"] as const;
-  type Category = (typeof categories)[number];
-
-  const [selectedCategory, setSelectedCategory] =
-    useState<Category>("technology");
-
-  const [externalJobsState, setExternalJobs] = useState<
-    Record<Category, Job[]>
-  >({
-    technology: [],
-    business: [],
-    publicServices: [],
-  });
+  const navigate = useNavigate();
+  const [allJobs, setAllJobs] = useState<Job[]>([]);
+  const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
     const savedJobs = JSON.parse(localStorage.getItem('jobOpenings') || '{}');
-    setExternalJobs({
-      technology: savedJobs.technology || [],
-      business: savedJobs.business || [],
-      publicServices: savedJobs.publicServices || [],
+    const manualJobs: Job[] = [
+      ...(savedJobs.technology || []),
+      ...(savedJobs.business || []),
+      ...(savedJobs.publicServices || []),
+    ];
+    setAllJobs(manualJobs);
+
+    fetchRedihireJobs().then((rhireproJobs) => {
+      setAllJobs([
+        ...rhireproJobs.technology,
+        ...rhireproJobs.business,
+        ...rhireproJobs.publicServices,
+        ...manualJobs,
+      ]);
     });
   }, []);
+
+  const totalPages = Math.max(1, Math.ceil(allJobs.length / JOBS_PER_PAGE));
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [allJobs.length]);
+
+  const paginatedJobs = useMemo(() => {
+    const start = (currentPage - 1) * JOBS_PER_PAGE;
+    return allJobs.slice(start, start + JOBS_PER_PAGE);
+  }, [allJobs, currentPage]);
+
+  const handleJobClick = (job: Job) => {
+    if (job.applyUrl) {
+      window.open(job.applyUrl, "_blank", "noopener,noreferrer");
+      return;
+    }
+    navigate(`/job/${encodeURIComponent(job.title)}`, { state: { job } });
+  };
 
   return (
     <div style={{ backgroundColor: "red", color: "black" }}>
@@ -110,49 +132,55 @@ const CareersPage: React.FC<CareersPageProps> = ({ }) => {
         </div>
       </section>
 
-      <CategoryToggle
-        selected={selectedCategory}
-        onSelect={(category) => setSelectedCategory(category as Category)}
-        categories={categories}
-      />
-
       {/* Job Openings Section */}
       <section className="py-16">
         <div className="container">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-            className="text-3xl md:text-4xl font-bold mb-8 text-center text-white"
-          >
-            {selectedCategory.charAt(0).toUpperCase() +
-              selectedCategory.slice(1)}{" "}
-            Openings
-          </motion.h2>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-            className="text-3xl md:text-2xl font-bold mb-8 text-center text-white"
-          >
-            Will Update Soon
-          </motion.h1>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {externalJobsState[selectedCategory].length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                {externalJobsState[selectedCategory].map((job, index) => (
-                  <motion.div key={index} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: index * 0.1 }}>
-                    <JobCard job={job} index={index} />
-                  </motion.div>
+          {allJobs.length > 0 ? (
+            <>
+              <ul className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-x-12">
+                {paginatedJobs.map((job, index) => (
+                  <motion.li
+                    key={index}
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, delay: index * 0.05 }}
+                    className="border-b border-white/20"
+                  >
+                    <button
+                      onClick={() => handleJobClick(job)}
+                      className="w-full text-left py-4 text-lg text-white hover:text-red-400 transition"
+                    >
+                      {job.title}
+                    </button>
+                  </motion.li>
                 ))}
-              </div>
-            ) : (
-              <p className="text-center text-white">No openings currently in this category.</p>
-            )}
+              </ul>
 
-          </div>
+              {totalPages > 1 && (
+                <div className="flex items-center justify-center gap-4 mt-10">
+                  <button
+                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                    disabled={currentPage === 1}
+                    className="flex items-center gap-1 text-white disabled:opacity-30 disabled:cursor-not-allowed hover:text-red-400 transition"
+                  >
+                    <ChevronLeft size={18} /> Prev
+                  </button>
+                  <span className="text-white text-sm">
+                    Page {currentPage} of {totalPages}
+                  </span>
+                  <button
+                    onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                    disabled={currentPage === totalPages}
+                    className="flex items-center gap-1 text-white disabled:opacity-30 disabled:cursor-not-allowed hover:text-red-400 transition"
+                  >
+                    Next <ChevronRight size={18} />
+                  </button>
+                </div>
+              )}
+            </>
+          ) : (
+            <p className="text-center text-white">No openings currently available.</p>
+          )}
         </div>
       </section>
     </div>

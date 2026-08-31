@@ -79,43 +79,54 @@ const JobDetailPage: React.FC = () => {
             </ul>
           </section>
 
-          {/* Application Form */}
+          {/* Application */}
           <div className="border-t pt-6">
             <h2 className="text-xl font-semibold text-gray-900 mb-4">
               Apply for this Position
             </h2>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <input
-                type="text"
-                placeholder="Your Full Name"
-                className="w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-red-500"
-                value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-                required
-              />
-              <input
-                type="email"
-                placeholder="Your Email"
-                className="w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-red-500"
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-                required
-              />
-              <input
-                type="file"
-                accept=".pdf,.doc,.docx"
-                className="w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-red-500"
-                onChange={(e) =>
-                  setForm({ ...form, resume: e.target.files?.[0]?.name || "" })
-                }
-              />
-              <button
-                type="submit"
-                className="w-full bg-red-600 text-white py-2 rounded-lg hover:bg-red-700 transition"
+            {job.applyUrl ? (
+              <a
+                href={job.applyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block w-full text-center bg-red-600 text-white py-2 rounded-lg hover:bg-red-700 transition"
               >
-                Submit Application
-              </button>
-            </form>
+                Apply on RhirePro
+              </a>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <input
+                  type="text"
+                  placeholder="Your Full Name"
+                  className="w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-red-500"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  required
+                />
+                <input
+                  type="email"
+                  placeholder="Your Email"
+                  className="w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-red-500"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  required
+                />
+                <input
+                  type="file"
+                  accept=".pdf,.doc,.docx"
+                  className="w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-red-500"
+                  onChange={(e) =>
+                    setForm({ ...form, resume: e.target.files?.[0]?.name || "" })
+                  }
+                />
+                <button
+                  type="submit"
+                  className="w-full bg-red-600 text-white py-2 rounded-lg hover:bg-red-700 transition"
+                >
+                  Submit Application
+                </button>
+              </form>
+            )}
           </div>
         </div>
       </div>

@@ -651,10 +651,11 @@ const HomePage: React.FC = () => {
 
           {/* Added margin on larger screens for better spacing */}
           <div className="flex justify-center items-center min-w-screen md:mt-16">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 place-items-center">
+            <div className="grid grid-cols-3 gap-10 place-items-center">
               {[
                 { logo: "/Logo/Lutti.png", url: "https://www.luttistudios.in", size: "h-20" },
                 { logo: "/Logo/Rhirepro.png", url: "https://www.rhirepro.com/", size: "h-40" },
+                { logo: "/Logo/Eatup.png", url: "https://eatups.netlify.app/", size: "h-20" },
 
               ].map((item, index) => (
                 <motion.a
@@ -683,6 +684,52 @@ const HomePage: React.FC = () => {
             </div>
           </div>
 
+        </div>
+      </section>
+
+      {/* Upcoming Projects Section */}
+      <section className="section">
+        <div className="container">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">Upcoming Projects</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Exciting new products currently in the pipeline
+            </p>
+          </motion.div>
+
+          <div className="flex justify-center items-center min-w-screen">
+            <div className="grid grid-cols-1 place-items-center">
+              {[
+                { logo: "/Logo/Claimsense.png", url: "https://claim-sense-ai.netlify.app/", name: "Claim Sense", size: "h-20" },
+              ].map((item, index) => (
+                <motion.a
+                  key={index}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, ease: "easeOut" }}
+                  whileHover={{ scale: 1.1, rotate: 2 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="block"
+                >
+                  <motion.img
+                    src={item.logo}
+                    alt={item.name}
+                    className={`${item.size} mx-auto drop-shadow-lg transition-opacity duration-300 hover:opacity-80`}
+                  />
+                </motion.a>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

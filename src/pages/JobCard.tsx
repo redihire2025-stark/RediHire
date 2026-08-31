@@ -8,6 +8,7 @@ type Job = {
   type: string;
   location: string;
   description: string;
+  applyUrl?: string;
 };
 
 interface JobCardProps {
