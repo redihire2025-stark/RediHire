@@ -29,31 +29,35 @@ const heroStats = [
 ];
 
 const AnimatedHeroStat: React.FC<{ value: string }> = ({ value }) => {
-  const match = value.match(/^(\d+)(.*)$/);
   const ref = React.useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-40px' });
   const [count, setCount] = useState(0);
+
+  const match = value.match(/^(\d+)(.*)$/);
+  const hasNumber = match !== null;
   const target = match ? parseInt(match[1], 10) : 0;
-  const suffix = match ? match[2] : value;
+  const suffix = match ? match[2] : '';
 
   useEffect(() => {
-    if (!isInView || !match) return;
-    let start = 0;
+    if (!isInView || !hasNumber) return;
+    let frameId: number;
     const duration = 1200;
     const startTime = performance.now();
     const tick = (now: number) => {
       const progress = Math.min((now - startTime) / duration, 1);
-      start = Math.floor(progress * target);
-      setCount(start);
-      if (progress < 1) requestAnimationFrame(tick);
+      setCount(Math.floor(progress * target));
+      if (progress < 1) {
+        frameId = requestAnimationFrame(tick);
+      }
     };
-    requestAnimationFrame(tick);
-  }, [isInView, match, target]);
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
+  }, [isInView, hasNumber, target]);
 
   return (
     <div ref={ref} className="text-2xl font-bold text-gray-900">
-      {match ? count : value}
-      {match && suffix}
+      {hasNumber ? count : value}
+      {hasNumber && suffix}
     </div>
   );
 };
@@ -176,11 +180,13 @@ const HomePageV2: React.FC = () => {
                   href={product.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  initial={{ opacity: 0, x: 30 }}
-                  animate={{ opacity: 1, x: 0, y: [0, -8, 0] }}
+                  initial={{ opacity: 0, x: 40, scale: 0.85, rotate: index % 2 === 0 ? -6 : 6 }}
+                  animate={{ opacity: 1, x: 0, scale: 1, rotate: 0, y: [0, -8, 0] }}
                   transition={{
                     opacity: { duration: 0.6, delay: 0.3 + index * 0.15 },
                     x: { duration: 0.6, delay: 0.3 + index * 0.15 },
+                    scale: { duration: 0.6, delay: 0.3 + index * 0.15 },
+                    rotate: { duration: 0.6, delay: 0.3 + index * 0.15 },
                     y: {
                       duration: 3 + index * 0.4,
                       delay: 0.9 + index * 0.15,
@@ -189,14 +195,20 @@ const HomePageV2: React.FC = () => {
                       ease: 'easeInOut',
                     },
                   }}
-                  whileHover={{ y: -4, scale: 1.02, rotate: index % 2 === 0 ? -1 : 1 }}
-                  className={`flex items-center gap-4 w-full max-w-sm rounded-2xl shadow-xl bg-gradient-to-br ${product.gradient} p-5 text-white ${
+                  whileHover={{ y: -4, scale: 1.04, rotate: index % 2 === 0 ? -1 : 1 }}
+                  className={`group relative overflow-hidden flex items-center gap-4 w-full max-w-sm rounded-2xl shadow-xl bg-gradient-to-br ${product.gradient} p-5 text-white ${
                     index % 2 === 1 ? 'self-end' : 'self-start'
                   }`}
                 >
-                  <div className="bg-white rounded-lg p-3 shrink-0">
+                  <span className="pointer-events-none absolute inset-0 -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-12" />
+
+                  <motion.div
+                    className="bg-white rounded-lg p-3 shrink-0"
+                    whileHover={{ rotate: 360 }}
+                    transition={{ duration: 0.6 }}
+                  >
                     <img src={product.logo} alt={product.name} className="h-8 w-auto object-contain" />
-                  </div>
+                  </motion.div>
                   <div>
                     <div className="font-semibold">{product.name}</div>
                     <div className="text-sm text-white/80">{product.tagline}</div>

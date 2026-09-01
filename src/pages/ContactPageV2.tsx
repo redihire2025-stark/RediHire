@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
-import ContactForm from '../components/ContactForm';
+import ContactFormV2 from '../components/ContactFormV2';
 import { contactInfo, mapEmbedUrl, faqs } from '../data/contactContent';
 import PageHeroV2 from '../components/v2/PageHeroV2';
 
@@ -55,7 +55,7 @@ const ContactPageV2: React.FC = () => {
               <p className="text-gray-600 mb-6 text-sm">
                 Fill out the form and our team will get back to you as soon as possible.
               </p>
-              <ContactForm />
+              <ContactFormV2 />
             </motion.div>
 
             <motion.div

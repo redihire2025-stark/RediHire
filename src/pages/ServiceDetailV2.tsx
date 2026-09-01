@@ -1,14 +1,16 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { CheckCircle } from 'lucide-react';
+import { CheckCircle, ArrowRight } from 'lucide-react';
 import { serviceDetails, type ServiceSlug } from '../data/serviceDetailContent';
+import { servicesList } from '../data/servicesListContent';
 import PageHeroV2 from '../components/v2/PageHeroV2';
 import CTASectionV2 from '../components/v2/CTASectionV2';
 
 const ServiceDetailV2: React.FC = () => {
   const { service } = useParams<{ service: string }>();
   const currentService = service ? serviceDetails[service as ServiceSlug] : null;
+  const relatedServices = servicesList.filter((s) => s.id !== service).slice(0, 3);
 
   if (!currentService) {
     return (
@@ -106,6 +108,48 @@ const ServiceDetailV2: React.FC = () => {
                 </Link>
               </motion.div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Related Services */}
+      <section className="section">
+        <div className="container">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="text-center mb-10"
+          >
+            <h2 className="text-2xl md:text-3xl font-bold">Explore More Services</h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {relatedServices.map((related, index) => (
+              <motion.div key={related.id}>
+                <Link
+                  to={`/services/${related.id}`}
+                  className="group block relative h-40 rounded-2xl overflow-hidden shadow-md"
+                >
+                  <motion.img
+                    initial={{ opacity: 0, scale: 1.1 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: index * 0.1 }}
+                    src={related.imageUrl}
+                    alt={related.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-black/50 flex flex-col justify-end p-4">
+                    <span className="text-white font-semibold">{related.title}</span>
+                    <span className="inline-flex items-center text-white/80 text-xs mt-1">
+                      Learn more <ArrowRight className="ml-1 w-3 h-3 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
