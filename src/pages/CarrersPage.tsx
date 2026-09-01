@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { Briefcase, Users, Star, ChevronLeft, ChevronRight } from "lucide-react";
+import { Briefcase, Users, Star, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { fetchRedihireJobs } from "../lib/rhireproJobs";
 
 type Job = {
@@ -24,6 +24,7 @@ const CareersPage: React.FC<CareersPageProps> = ({ }) => {
   const navigate = useNavigate();
   const [allJobs, setAllJobs] = useState<Job[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     const savedJobs = JSON.parse(localStorage.getItem('jobOpenings') || '{}');
@@ -44,16 +45,22 @@ const CareersPage: React.FC<CareersPageProps> = ({ }) => {
     });
   }, []);
 
-  const totalPages = Math.max(1, Math.ceil(allJobs.length / JOBS_PER_PAGE));
+  const filteredJobs = useMemo(() => {
+    const term = searchTerm.trim().toLowerCase();
+    if (!term) return allJobs;
+    return allJobs.filter((job) => job.title.toLowerCase().includes(term));
+  }, [allJobs, searchTerm]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredJobs.length / JOBS_PER_PAGE));
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [allJobs.length]);
+  }, [filteredJobs.length]);
 
   const paginatedJobs = useMemo(() => {
     const start = (currentPage - 1) * JOBS_PER_PAGE;
-    return allJobs.slice(start, start + JOBS_PER_PAGE);
-  }, [allJobs, currentPage]);
+    return filteredJobs.slice(start, start + JOBS_PER_PAGE);
+  }, [filteredJobs, currentPage]);
 
   const handleJobClick = (job: Job) => {
     if (job.applyUrl) {
@@ -135,7 +142,18 @@ const CareersPage: React.FC<CareersPageProps> = ({ }) => {
       {/* Job Openings Section */}
       <section className="py-16">
         <div className="container">
-          {allJobs.length > 0 ? (
+          <div className="max-w-md mx-auto mb-10 relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-white/60 h-5 w-5" />
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Search jobs by title..."
+              className="w-full pl-10 pr-4 py-2 rounded-md bg-white/10 border border-white/20 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-red-400"
+            />
+          </div>
+
+          {filteredJobs.length > 0 ? (
             <>
               <ul className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-x-12">
                 {paginatedJobs.map((job, index) => (
@@ -179,7 +197,9 @@ const CareersPage: React.FC<CareersPageProps> = ({ }) => {
               )}
             </>
           ) : (
-            <p className="text-center text-white">No openings currently available.</p>
+            <p className="text-center text-white">
+              {allJobs.length > 0 ? "No jobs match your search." : "No openings currently available."}
+            </p>
           )}
         </div>
       </section>
