@@ -13,8 +13,6 @@ import AdminDashboard from './pages/AdminDashboard';
 import CarrersPage from './pages/CarrersPage';
 import JobDetailPage from './pages/JobDetailPage';
 import { WhatsAppButton } from './components/WhatsAppButton';
-import { DesignVersionProvider } from './context/DesignVersionContext';
-import { DesignVersionSwitcher } from './components/DesignVersionSwitcher';
 import { AppPreloader } from './components/AppPreloader';
 
 // 👇 Type definitions
@@ -69,46 +67,38 @@ function App() {
 
   return (
     <AppPreloader>
-    <DesignVersionProvider>
       <Router>
         <div className="flex flex-col min-h-screen">
           <Header />
           <main className="flex-grow">
             <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/services" element={<ServicesPage />} />
-            <Route path="/services/:service" element={<ServiceDetail />} />
-            <Route path="/solutions" element={<SolutionsPage />} />
-            <Route path="/solutions/:solution" element={<SolutionDetail />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/contact" element={<ContactPage />} />
+              <Route path="/" element={<HomePage />} />
+              <Route path="/services" element={<ServicesPage />} />
+              <Route path="/services/:service" element={<ServiceDetail />} />
+              <Route path="/solutions" element={<SolutionsPage />} />
+              <Route path="/solutions/:solution" element={<SolutionDetail />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/carrerspage" element={<CarrersPage />} />
+              <Route path="/job/:title" element={<JobDetailPage />} />
 
-            {/* ✅ Careers Page shows persisted jobs */}
-            <Route
-              path="/carrerspage"
-              element={<CarrersPage jobOpenings={jobOpenings} />}
-            />
-            <Route path="/job/:title" element={<JobDetailPage />} />
-
-            {/* Admin Dashboard manages job data */}
-            <Route
-              path="/admin"
-              element={
-                <AdminDashboard
-                  jobOpenings={jobOpenings}
-                  onAddJob={handleAddJob}
-                  onRemoveJob={handleRemoveJob}
-                />
-              }
-            />
+              {/* Admin Dashboard manages job data */}
+              <Route
+                path="/admin"
+                element={
+                  <AdminDashboard
+                    jobOpenings={jobOpenings}
+                    onAddJob={handleAddJob}
+                    onRemoveJob={handleRemoveJob}
+                  />
+                }
+              />
             </Routes>
           </main>
           <Footer />
           <WhatsAppButton />
-          <DesignVersionSwitcher />
         </div>
       </Router>
-    </DesignVersionProvider>
     </AppPreloader>
   );
 }

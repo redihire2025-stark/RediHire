@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 
-interface PageHeroV2Props {
+interface PageHeroProps {
   eyebrow?: string;
   title: string;
   subtitle?: string;
@@ -19,7 +19,7 @@ const blobTransition = (duration: number, delay = 0) => ({
   ease: 'easeInOut',
 });
 
-const PageHeroV2: React.FC<PageHeroV2Props> = ({ eyebrow, title, subtitle, backTo, children }) => {
+const PageHero: React.FC<PageHeroProps> = ({ eyebrow, title, subtitle, backTo, children }) => {
   return (
     <section className="relative overflow-hidden bg-white pt-28 pb-16 md:pt-36 md:pb-20">
       <div className="absolute inset-0 -z-10">
@@ -94,4 +94,4 @@ const PageHeroV2: React.FC<PageHeroV2Props> = ({ eyebrow, title, subtitle, backT
   );
 };
 
-export default PageHeroV2;
+export default PageHero;

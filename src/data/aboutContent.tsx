@@ -7,13 +7,6 @@ export const aboutStats = [
   { value: 99, label: 'Satisfaction Rate', icon: <ThumbsUp className="w-full h-full" />, suffix: '%' },
 ];
 
-export const teamMembers = [
-  { name: 'Charan', role: 'Board Member', image: '/Logo/profile.webp', bio: ' ' },
-  { name: 'Chandra', role: 'Board Member', image: '/Logo/C.png', bio: ' ' },
-  { name: 'Mahesh Lakshman', role: 'Board Member', image: '/Logo/M.png', bio: ' ' },
-  { name: 'Rohit Sai', role: 'Board Member', image: '/Logo/SA.png', bio: ' ' },
-];
-
 export const coreValues = [
   {
     title: 'Excellence',

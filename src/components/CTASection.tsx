@@ -2,14 +2,14 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
-interface CTASectionV2Props {
+interface CTASectionProps {
   title: string;
   subtitle: string;
   primary: { to: string; label: string };
   secondary?: { to: string; label: string };
 }
 
-const CTASectionV2: React.FC<CTASectionV2Props> = ({ title, subtitle, primary, secondary }) => {
+const CTASection: React.FC<CTASectionProps> = ({ title, subtitle, primary, secondary }) => {
   return (
     <section className="py-20 bg-gradient-to-r from-primary to-neutral-900">
       <div className="container text-center">
@@ -59,4 +59,4 @@ const CTASectionV2: React.FC<CTASectionV2Props> = ({ title, subtitle, primary, s
   );
 };
 
-export default CTASectionV2;
+export default CTASection;
