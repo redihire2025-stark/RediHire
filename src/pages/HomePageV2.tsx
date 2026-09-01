@@ -9,7 +9,7 @@ import FeatureCard from '../components/FeatureCard';
 import StatCounter from '../components/StatCounter';
 import TestimonialCard from '../components/TestimonialCard';
 import LocationCard from '../components/LocationCard';
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight, ExternalLink, ChevronDown } from 'lucide-react';
 import {
   services,
   features,
@@ -33,11 +33,23 @@ const HomePageV2: React.FC = () => {
     <div>
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-white">
-        {/* Soft gradient mesh background */}
+        {/* Soft gradient mesh background, gently drifting */}
         <div className="absolute inset-0 -z-10">
-          <div className="absolute -top-32 -left-32 w-96 h-96 bg-primary/20 rounded-full blur-3xl" />
-          <div className="absolute top-1/3 -right-24 w-96 h-96 bg-purple-400/20 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl" />
+          <motion.div
+            className="absolute -top-32 -left-32 w-96 h-96 bg-primary/20 rounded-full blur-3xl"
+            animate={{ x: [0, 30, 0], y: [0, 20, 0] }}
+            transition={{ duration: 10, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }}
+          />
+          <motion.div
+            className="absolute top-1/3 -right-24 w-96 h-96 bg-purple-400/20 rounded-full blur-3xl"
+            animate={{ x: [0, -25, 0], y: [0, -15, 0] }}
+            transition={{ duration: 12, delay: 1, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }}
+          />
+          <motion.div
+            className="absolute bottom-0 left-1/4 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl"
+            animate={{ x: [0, 15, 0], y: [0, -10, 0] }}
+            transition={{ duration: 14, delay: 2, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }}
+          />
         </div>
 
         <div className="container px-4 pt-28 pb-16 md:pt-36 md:pb-24">
@@ -115,7 +127,7 @@ const HomePageV2: React.FC = () => {
                   initial={{ opacity: 0, x: 30 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6, delay: 0.3 + index * 0.15 }}
-                  whileHover={{ y: -4, scale: 1.02 }}
+                  whileHover={{ y: -4, scale: 1.02, rotate: index % 2 === 0 ? -1 : 1 }}
                   className={`flex items-center gap-4 w-full max-w-sm rounded-2xl shadow-xl bg-gradient-to-br ${product.gradient} p-5 text-white ${
                     index % 2 === 1 ? 'self-end' : 'self-start'
                   }`}
@@ -132,6 +144,14 @@ const HomePageV2: React.FC = () => {
             </div>
           </div>
         </div>
+
+        <motion.div
+          className="hidden md:flex justify-center pb-6 text-gray-400"
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <ChevronDown className="w-6 h-6" />
+        </motion.div>
       </section>
 
       {/* Trust strip: client logos, right under the hero */}
@@ -228,7 +248,8 @@ const HomePageV2: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ y: -6 }}
+                whileHover={{ y: -6, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 className={`rounded-2xl p-6 text-white bg-gradient-to-br ${product.gradient} shadow-lg flex flex-col`}
               >
                 <div className="bg-white rounded-lg p-3 mb-4 w-fit">
@@ -252,7 +273,8 @@ const HomePageV2: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: (ecosystemProducts.length + index) * 0.1 }}
-                whileHover={{ y: -6 }}
+                whileHover={{ y: -6, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 className={`relative rounded-2xl p-6 text-white bg-gradient-to-br ${product.gradient} shadow-lg flex flex-col`}
               >
                 <span className="absolute top-4 right-4 text-xs font-semibold bg-white/20 px-2 py-1 rounded-full">
@@ -320,16 +342,23 @@ const HomePageV2: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature, index) => (
-              <FeatureCard
+              <motion.div
                 key={feature.id}
-                title={feature.title}
-                description={feature.description}
-                icon={feature.icon}
-                index={index}
-                isVisible={true}
-                animationType={feature.animation.type as 'rotate' | 'pulse' | 'bounce' | 'rise'}
-                animationDuration={feature.animation.duration}
-              />
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: (index % 3) * 0.1 }}
+              >
+                <FeatureCard
+                  title={feature.title}
+                  description={feature.description}
+                  icon={feature.icon}
+                  index={index}
+                  isVisible={true}
+                  animationType={feature.animation.type as 'rotate' | 'pulse' | 'bounce' | 'rise'}
+                  animationDuration={feature.animation.duration}
+                />
+              </motion.div>
             ))}
           </div>
         </div>

@@ -13,6 +13,8 @@ import AdminDashboard from './pages/AdminDashboard';
 import CarrersPage from './pages/CarrersPage';
 import JobDetailPage from './pages/JobDetailPage';
 import { WhatsAppButton } from './components/WhatsAppButton';
+import { DesignVersionProvider } from './context/DesignVersionContext';
+import { DesignVersionSwitcher } from './components/DesignVersionSwitcher';
 
 // 👇 Type definitions
 type Category = 'technology' | 'business' | 'publicServices';
@@ -65,11 +67,12 @@ function App() {
   };
 
   return (
-    <Router>
-      <div className="flex flex-col min-h-screen">
-        <Header />
-        <main className="flex-grow">
-          <Routes>
+    <DesignVersionProvider>
+      <Router>
+        <div className="flex flex-col min-h-screen">
+          <Header />
+          <main className="flex-grow">
+            <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/services/:service" element={<ServiceDetail />} />
@@ -96,12 +99,14 @@ function App() {
                 />
               }
             />
-          </Routes>
-        </main>
-        <Footer />
-        <WhatsAppButton />
-      </div>
-    </Router>
+            </Routes>
+          </main>
+          <Footer />
+          <WhatsAppButton />
+          <DesignVersionSwitcher />
+        </div>
+      </Router>
+    </DesignVersionProvider>
   );
 }
 
