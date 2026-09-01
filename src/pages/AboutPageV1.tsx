@@ -62,7 +62,7 @@ const AboutPageV1: React.FC = () => {
                 src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
                 alt="Our team"
                 className="rounded-lg shadow-lg"
-              />
+               loading="lazy" decoding="async" />
 
             </motion.div>
           </div>

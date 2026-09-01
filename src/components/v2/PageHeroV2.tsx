@@ -24,20 +24,13 @@ const PageHeroV2: React.FC<PageHeroV2Props> = ({ eyebrow, title, subtitle, backT
     <section className="relative overflow-hidden bg-white pt-28 pb-16 md:pt-36 md:pb-20">
       <div className="absolute inset-0 -z-10">
         <motion.div
-          className="absolute -top-32 -left-32 w-96 h-96 bg-primary/20 rounded-full blur-3xl"
+          className="absolute -top-32 -left-32 w-96 h-96 bg-primary/20 rounded-full blur-3xl will-change-transform"
           animate={{ x: [0, 30, 0], y: [0, 20, 0] }}
-          transition={blobTransition(10)}
+          transition={blobTransition(12)}
         />
-        <motion.div
-          className="absolute top-1/3 -right-24 w-96 h-96 bg-purple-400/20 rounded-full blur-3xl"
-          animate={{ x: [0, -20, 0], y: [0, -15, 0] }}
-          transition={blobTransition(12, 1)}
-        />
-        <motion.div
-          className="absolute bottom-0 left-1/4 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl"
-          animate={{ x: [0, 15, 0], y: [0, -10, 0] }}
-          transition={blobTransition(14, 2)}
-        />
+        {/* Static (non-animated) to keep continuous compositing cost low */}
+        <div className="absolute top-1/3 -right-24 w-96 h-96 bg-purple-400/20 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl" />
       </div>
 
       <div className="container px-4 text-center">

@@ -1,17 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronDown, ArrowRight } from 'lucide-react';
+import { servicesList } from '../data/servicesListContent';
 
-const services = [
-  { name: 'SAP Services', path: '/services/sap-services' },
-  { name: 'RPA Automation', path: '/services/rpa-automation' },
-  { name: 'Digital Transformations', path: '/services/digital-transformations' },
-  { name: 'Gaming', path: '/services/gaming' },
-  { name: 'Web & App Development', path: '/services/web-app-development' },
-  { name: 'Staffing', path: '/services/staffing' },
-  { name: 'Digital Marketing', path: '/services/digital-marketing' },
-];
+const services = servicesList.map((s) => ({ name: s.title, path: `/services/${s.id}`, icon: s.icon }));
 
 const navItems = [
   { name: 'Home', path: '/' },
@@ -62,7 +55,7 @@ export const HeaderV2: React.FC = () => {
       <div className="w-full flex items-center justify-between py-2 px-4">
         <Link to="/" className="flex items-center">
           <motion.div whileHover={{ scale: 1.03 }} transition={{ duration: 0.2 }}>
-            <img src="/Logo/v2logo.png" alt="Redihire Global Services" className="w-40 h-auto" />
+            <img src="/Logo/v2logo.png" alt="Redihire Global Services" className="w-40 h-auto" loading="eager" decoding="async" fetchpriority="high" />
           </motion.div>
         </Link>
 
@@ -90,27 +83,41 @@ export const HeaderV2: React.FC = () => {
             <AnimatePresence>
               {servicesOverlayOpen && (
                 <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 8 }}
+                  initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.98 }}
                   transition={{ duration: 0.2 }}
-                  className="absolute left-0 mt-2 w-64 bg-white rounded-lg shadow-xl py-2 z-50 overflow-hidden"
+                  className="absolute right-0 mt-2 w-[min(560px,90vw)] bg-white rounded-2xl shadow-2xl border border-gray-100 p-3 z-50 overflow-hidden"
                 >
-                  {services.map((service, index) => (
-                    <motion.div
-                      key={service.path}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.2, delay: index * 0.03 }}
-                    >
-                      <Link
-                        to={service.path}
-                        className="block px-4 py-2 text-gray-700 hover:bg-primary hover:text-white transition-colors"
+                  <div className="grid grid-cols-2 gap-1">
+                    {services.map((service, index) => (
+                      <motion.div
+                        key={service.path}
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.2, delay: index * 0.03 }}
                       >
-                        {service.name}
-                      </Link>
-                    </motion.div>
-                  ))}
+                        <Link
+                          to={service.path}
+                          className="group flex items-start gap-3 rounded-xl p-3 hover:bg-primary/5 transition-colors"
+                        >
+                          <span className="w-9 h-9 shrink-0 rounded-lg bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
+                            <span className="w-4 h-4">{service.icon}</span>
+                          </span>
+                          <span className="text-sm font-medium text-gray-800 group-hover:text-primary transition-colors leading-tight pt-1.5">
+                            {service.name}
+                          </span>
+                        </Link>
+                      </motion.div>
+                    ))}
+                  </div>
+                  <Link
+                    to="/services"
+                    className="mt-2 flex items-center justify-between rounded-xl px-3 py-2.5 bg-gray-50 hover:bg-primary/5 transition-colors text-sm font-semibold text-primary"
+                  >
+                    View all services
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
                 </motion.div>
               )}
             </AnimatePresence>

@@ -54,7 +54,7 @@ const ServicesPageV2: React.FC = () => {
                     src={service.imageUrl}
                     alt={service.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
+                   loading="lazy" decoding="async" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-black/10" />
                   <motion.div
                     className="absolute bottom-4 left-4 w-11 h-11 text-white bg-primary rounded-lg p-2.5"

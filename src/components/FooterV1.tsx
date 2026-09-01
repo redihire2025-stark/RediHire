@@ -12,7 +12,7 @@ export const FooterV1: React.FC = () => {
           <div>
             {/* Logo Section */}
             <div className="mb-6">
-              <img src="/Logo/F_Logo.png" alt="Company Logo" className="w-48 h-auto" />
+              <img src="/Logo/F_Logo.png" alt="Company Logo" className="w-48 h-auto"  loading="lazy" decoding="async" />
             </div>
 
             <p className={`mb-4 text-gray-400 ${size}`}>

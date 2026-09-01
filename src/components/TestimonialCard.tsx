@@ -32,7 +32,7 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
           src={imageUrl}
           alt={name}
           className="w-16 h-16 rounded-full object-cover mr-4"
-        />
+         loading="lazy" decoding="async" />
         <div>
           <h3 className="font-bold text-lg">{name}</h3>
           <p className="text-gray-600 text-sm">{role}, {company}</p>

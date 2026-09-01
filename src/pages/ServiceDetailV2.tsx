@@ -54,7 +54,7 @@ const ServiceDetailV2: React.FC = () => {
                 src={currentService.imageUrl}
                 alt={currentService.title}
                 className="w-full h-80 object-cover rounded-2xl mb-8 shadow-md"
-              />
+               loading="lazy" decoding="async" />
 
               <h2 className="text-2xl font-bold mb-4">Overview</h2>
               <p className="text-gray-600 mb-8">{currentService.longDescription}</p>
@@ -140,7 +140,7 @@ const ServiceDetailV2: React.FC = () => {
                     src={related.imageUrl}
                     alt={related.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
+                   loading="lazy" decoding="async" />
                   <div className="absolute inset-0 bg-black/50 flex flex-col justify-end p-4">
                     <span className="text-white font-semibold">{related.title}</span>
                     <span className="inline-flex items-center text-white/80 text-xs mt-1">

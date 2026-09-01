@@ -27,7 +27,7 @@ const SolutionsPageV2: React.FC = () => {
               className="bg-white rounded-2xl shadow-md overflow-hidden flex flex-col md:flex-row"
             >
               <div className="md:w-2/5 relative h-56 md:h-auto overflow-hidden">
-                <img src={solution.imageUrl} alt={solution.title} className="w-full h-full object-cover" />
+                <img src={solution.imageUrl} alt={solution.title} className="w-full h-full object-cover"  loading="lazy" decoding="async" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent md:bg-gradient-to-r" />
                 <motion.div
                   className="absolute bottom-4 left-4 w-12 h-12 text-white bg-primary rounded-lg p-2.5"

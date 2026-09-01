@@ -224,7 +224,7 @@ const HomePageV1: React.FC = () => {
                     src={client.logo}
                     alt={`Client ${index}`}
                     className="h-20 sm:h-24 object-contain opacity-80 hover:opacity-100 transition duration-300 ease-in-out"
-                  />
+                   loading="lazy" decoding="async" />
                 </motion.div>
               </SwiperSlide>
             ))}
@@ -444,7 +444,7 @@ const HomePageV1: React.FC = () => {
                     src={item.logo}
                     alt="Logo"
                     className={`${item.size} mx-auto drop-shadow-lg transition-opacity duration-300 hover:opacity-80`}
-                  />
+                   loading="lazy" decoding="async" />
                 </motion.a>
               ))}
             </div>
@@ -489,7 +489,7 @@ const HomePageV1: React.FC = () => {
                     src={item.logo}
                     alt={item.name}
                     className="h-20 mx-auto drop-shadow-lg transition-opacity duration-300 hover:opacity-80"
-                  />
+                   loading="lazy" decoding="async" />
                 </motion.a>
               ))}
             </div>

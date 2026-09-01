@@ -52,7 +52,7 @@ const SolutionDetailV2: React.FC = () => {
                 src={currentSolution.imageUrl}
                 alt={currentSolution.title}
                 className="w-full h-80 object-cover rounded-2xl mb-8 shadow-md"
-              />
+               loading="lazy" decoding="async" />
 
               <h2 className="text-2xl font-bold mb-4">Overview</h2>
               <p className="text-gray-600 mb-8">{currentSolution.longDescription}</p>

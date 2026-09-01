@@ -74,7 +74,7 @@ const SolutionDetailV1: React.FC = () => {
                   src={currentSolution.imageUrl}
                   alt={currentSolution.title}
                   className="w-full h-80 object-cover rounded-lg mb-8"
-                />
+                 loading="lazy" decoding="async" />
 
                 <h2 className="text-2xl font-bold mb-4">Overview</h2>
                 <p className="text-gray-600 mb-8">

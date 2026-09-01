@@ -61,7 +61,7 @@ export const HeaderV1: React.FC = () => {
           >
             <div className="flex items-center ">
               <div className="flex flex-col items-start">
-                <img src="/Logo/Logo.png" alt="Company Logo" className="w-40 h-auto" />
+                <img src="/Logo/Logo.png" alt="Company Logo" className="w-40 h-auto" loading="eager" decoding="async" fetchpriority="high" />
 
 
               </div>

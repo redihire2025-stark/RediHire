@@ -50,7 +50,7 @@ const SolutionsPageV1: React.FC = () => {
                       src={solution.imageUrl}
                       alt={solution.title}
                       className="w-full h-full object-cover"
-                    />
+                     loading="lazy" decoding="async" />
                     <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
                       <div className="text-white w-16 h-16">
                         {solution.icon}

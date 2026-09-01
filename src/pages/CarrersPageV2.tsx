@@ -64,7 +64,7 @@ const CarrersPageV2: React.FC = () => {
       </PageHeroV2>
 
       {/* Why Work With Us */}
-      <section className="pb-16">
+      <section className="section">
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {perks.map((perk, index) => (

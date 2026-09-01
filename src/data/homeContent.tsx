@@ -125,7 +125,7 @@ export const testimonials = [
     testimonial:
       'RediHire delivered a seamless project setup with excellent support in deployment, DNS, and email configuration. Their clear step-by-step guidance and understanding of our constraints made the collaboration smooth and reliable',
     rating: 5,
-    imageUrl: '/Logo/Profile.png',
+    imageUrl: '/Logo/profile.webp',
   },
   {
     name: 'Samar Shoham',
@@ -133,7 +133,7 @@ export const testimonials = [
     company: 'Malayaj Solutions',
     testimonial: 'Redihire strategic approach to talent acquisition transformed our hiring process',
     rating: 5,
-    imageUrl: '/Logo/Profile.png',
+    imageUrl: '/Logo/profile.webp',
   },
   {
     name: 'Aadra Sundar',
@@ -141,7 +141,7 @@ export const testimonials = [
     company: 'Awign Solutions',
     testimonial: 'Redihire innovative approach to project development provided us with a competitive edge',
     rating: 5,
-    imageUrl: '/Logo/Profile.png',
+    imageUrl: '/Logo/profile.webp',
   },
   {
     name: ' Raja Chereddy',
@@ -149,7 +149,7 @@ export const testimonials = [
     company: 'Connectrz',
     testimonial: 'The partnership with Redihire has been instrumental in scaling our operations.',
     rating: 5,
-    imageUrl: '/Logo/Profile.png',
+    imageUrl: '/Logo/profile.webp',
   },
 ];
 

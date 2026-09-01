@@ -15,6 +15,7 @@ import JobDetailPage from './pages/JobDetailPage';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { DesignVersionProvider } from './context/DesignVersionContext';
 import { DesignVersionSwitcher } from './components/DesignVersionSwitcher';
+import { AppPreloader } from './components/AppPreloader';
 
 // 👇 Type definitions
 type Category = 'technology' | 'business' | 'publicServices';
@@ -67,6 +68,7 @@ function App() {
   };
 
   return (
+    <AppPreloader>
     <DesignVersionProvider>
       <Router>
         <div className="flex flex-col min-h-screen">
@@ -107,6 +109,7 @@ function App() {
         </div>
       </Router>
     </DesignVersionProvider>
+    </AppPreloader>
   );
 }
 

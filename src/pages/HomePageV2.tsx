@@ -70,20 +70,13 @@ const HomePageV2: React.FC = () => {
         {/* Soft gradient mesh background, gently drifting */}
         <div className="absolute inset-0 -z-10">
           <motion.div
-            className="absolute -top-32 -left-32 w-96 h-96 bg-primary/20 rounded-full blur-3xl"
+            className="absolute -top-32 -left-32 w-96 h-96 bg-primary/20 rounded-full blur-3xl will-change-transform"
             animate={{ x: [0, 30, 0], y: [0, 20, 0] }}
-            transition={{ duration: 10, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }}
+            transition={{ duration: 12, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }}
           />
-          <motion.div
-            className="absolute top-1/3 -right-24 w-96 h-96 bg-purple-400/20 rounded-full blur-3xl"
-            animate={{ x: [0, -25, 0], y: [0, -15, 0] }}
-            transition={{ duration: 12, delay: 1, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }}
-          />
-          <motion.div
-            className="absolute bottom-0 left-1/4 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl"
-            animate={{ x: [0, 15, 0], y: [0, -10, 0] }}
-            transition={{ duration: 14, delay: 2, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }}
-          />
+          {/* Static (non-animated) to keep continuous compositing cost low */}
+          <div className="absolute top-1/3 -right-24 w-96 h-96 bg-purple-400/20 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl" />
         </div>
 
         <div className="container px-4 pt-28 pb-16 md:pt-36 md:pb-24">
@@ -207,7 +200,7 @@ const HomePageV2: React.FC = () => {
                     whileHover={{ rotate: 360 }}
                     transition={{ duration: 0.6 }}
                   >
-                    <img src={product.logo} alt={product.name} className="h-8 w-auto object-contain" />
+                    <img src={product.logo} alt={product.name} className="h-8 w-auto object-contain" loading="eager" decoding="async" fetchpriority="high" />
                   </motion.div>
                   <div>
                     <div className="font-semibold">{product.name}</div>
@@ -255,7 +248,7 @@ const HomePageV2: React.FC = () => {
                   src={client.logo}
                   alt={`Client ${index}`}
                   className="h-16 sm:h-20 object-contain opacity-70 hover:opacity-100 transition duration-300 ease-in-out grayscale hover:grayscale-0"
-                />
+                 loading="lazy" decoding="async" />
               </SwiperSlide>
             ))}
           </Swiper>
@@ -327,7 +320,7 @@ const HomePageV2: React.FC = () => {
                 className={`rounded-2xl p-6 text-white bg-gradient-to-br ${product.gradient} shadow-lg flex flex-col`}
               >
                 <div className="bg-white rounded-lg p-3 mb-4 w-fit">
-                  <img src={product.logo} alt={product.name} className="h-8 w-auto object-contain" />
+                  <img src={product.logo} alt={product.name} className="h-8 w-auto object-contain"  loading="lazy" decoding="async" />
                 </div>
                 <h3 className="text-lg font-bold mb-1">{product.name}</h3>
                 <p className="text-sm text-white/85 mb-4 flex-grow">{product.tagline}</p>
@@ -355,7 +348,7 @@ const HomePageV2: React.FC = () => {
                   Coming Soon
                 </span>
                 <div className="bg-white rounded-lg p-3 mb-4 w-fit">
-                  <img src={product.logo} alt={product.name} className="h-8 w-auto object-contain" />
+                  <img src={product.logo} alt={product.name} className="h-8 w-auto object-contain"  loading="lazy" decoding="async" />
                 </div>
                 <h3 className="text-lg font-bold mb-1">{product.name}</h3>
                 <p className="text-sm text-white/85 mb-4 flex-grow">{product.tagline}</p>

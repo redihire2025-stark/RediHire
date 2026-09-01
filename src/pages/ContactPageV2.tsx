@@ -17,7 +17,7 @@ const ContactPageV2: React.FC = () => {
       />
 
       {/* Contact info cards */}
-      <section className="pb-4">
+      <section className="pt-8 pb-4">
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             {contactInfo.map((info, index) => (
