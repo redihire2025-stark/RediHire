@@ -62,7 +62,7 @@ export const HeaderV2: React.FC = () => {
       <div className="w-full flex items-center justify-between py-2 px-4">
         <Link to="/" className="flex items-center">
           <motion.div whileHover={{ scale: 1.03 }} transition={{ duration: 0.2 }}>
-            <img src="/Logo/Logo.png" alt="Company Logo" className="w-40 h-auto" />
+            <img src="/Logo/v2logo.png" alt="Redihire Global Services" className="w-40 h-auto" />
           </motion.div>
         </Link>
 

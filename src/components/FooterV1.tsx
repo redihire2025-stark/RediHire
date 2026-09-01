@@ -11,9 +11,8 @@ export const FooterV1: React.FC = () => {
           {/* Company Info */}
           <div>
             {/* Logo Section */}
-            <div className="mb-6">
-              <img src="/Logo/F_Logo.png" alt="Company Logo" className="w-48 h-auto" />
-
+            <div className="mb-6 inline-block bg-white rounded-lg p-3">
+              <img src="/Logo/v2logo.png" alt="Redihire Global Services" className="w-48 h-auto" />
             </div>
 
             <p className={`mb-4 text-gray-400 ${size}`}>

@@ -49,7 +49,9 @@ export const FooterV2: React.FC = () => {
         >
           {/* Company Info */}
           <div className="lg:col-span-2">
-            <img src="/Logo/F_Logo.png" alt="Company Logo" className="w-48 h-auto mb-6" />
+            <div className="inline-block bg-white rounded-lg p-3 mb-6">
+              <img src="/Logo/v2logo.png" alt="Redihire Global Services" className="w-48 h-auto" />
+            </div>
             <p className="mb-5 text-gray-400 text-sm max-w-xs">
               From automation to innovation — empowering businesses with SAP, RPA, digital transformation, gaming, web, staffing, and marketing excellence.
             </p>
