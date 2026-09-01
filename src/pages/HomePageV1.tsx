@@ -416,7 +416,7 @@ const HomePageV1: React.FC = () => {
           </motion.div>
 
           {/* Added margin on larger screens for better spacing */}
-          <div className="flex justify-center items-center min-w-screen md:mt-16">
+          <div className="flex justify-center items-center md:mt-16">
             <div className="grid grid-cols-3 gap-10 place-items-center">
               {[
                 { logo: "/Logo/Lutti.png", url: "https://www.luttistudios.in", size: "h-20" },
@@ -469,7 +469,7 @@ const HomePageV1: React.FC = () => {
             </p>
           </motion.div>
 
-          <div className="flex justify-center items-center min-w-screen">
+          <div className="flex justify-center items-center">
             <div className="grid grid-cols-1 place-items-center">
               {upcomingProducts.map((item, index) => (
                 <motion.a

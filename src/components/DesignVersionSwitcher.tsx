@@ -16,8 +16,8 @@ export const DesignVersionSwitcher: React.FC = () => {
 
   return (
     <>
-      {/* Compact toggle for small screens */}
-      <div className="sm:hidden fixed bottom-24 right-6 z-50 flex flex-col items-end gap-2">
+      {/* Compact toggle for phones and tablets (avoids overlapping content on medium screens) */}
+      <div className="xl:hidden fixed bottom-24 right-6 z-50 flex flex-col items-end gap-2">
         <AnimatePresence>
           {showLabel && (
             <motion.span
@@ -39,8 +39,8 @@ export const DesignVersionSwitcher: React.FC = () => {
         </motion.button>
       </div>
 
-      {/* Full pill for larger screens */}
-      <div className="hidden sm:flex fixed bottom-24 right-6 z-50 items-center bg-white rounded-full shadow-lg border border-gray-200 p-1 text-sm">
+      {/* Full pill for desktop screens */}
+      <div className="hidden xl:flex fixed bottom-24 right-6 z-50 items-center bg-white rounded-full shadow-lg border border-gray-200 p-1 text-sm">
         <Layers className="w-4 h-4 text-gray-400 ml-2 mr-1" />
         <button
           onClick={() => setVersion('v1')}
