@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Target, Lightbulb, Users, Rocket } from 'lucide-react';
 import StatCounter from '../components/StatCounter';
-import { aboutStats, coreValues, teamMembers } from '../data/aboutContent';
+import { aboutStats, coreValues } from '../data/aboutContent';
 import PageHeroV2 from '../components/v2/PageHeroV2';
 import CTASectionV2 from '../components/v2/CTASectionV2';
 
@@ -149,45 +149,6 @@ const AboutPageV2: React.FC = () => {
                 </motion.div>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* Board / Team */}
-      <section className="section bg-gray-50">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Board</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">The people steering Redihire's mission and growth</p>
-          </motion.div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {teamMembers.map((member, index) => (
-              <motion.div
-                key={member.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-white rounded-2xl shadow-sm p-6 text-center"
-              >
-                <motion.img
-                  src={member.image}
-                  alt={member.name}
-                  whileHover={{ scale: 1.08 }}
-                  transition={{ duration: 0.3 }}
-                  className="w-20 h-20 rounded-full mx-auto object-cover border-4 border-gray-100"
-                />
-                <h3 className="font-bold mt-4">{member.name}</h3>
-                <p className="text-primary text-sm">{member.role}</p>
-              </motion.div>
-            ))}
           </div>
         </div>
       </section>

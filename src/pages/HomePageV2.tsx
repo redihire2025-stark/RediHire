@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css';
@@ -27,6 +27,36 @@ const heroStats = [
   { value: '24/7', label: 'Support' },
   { value: '99%', label: 'Satisfaction' },
 ];
+
+const AnimatedHeroStat: React.FC<{ value: string }> = ({ value }) => {
+  const match = value.match(/^(\d+)(.*)$/);
+  const ref = React.useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: '-40px' });
+  const [count, setCount] = useState(0);
+  const target = match ? parseInt(match[1], 10) : 0;
+  const suffix = match ? match[2] : value;
+
+  useEffect(() => {
+    if (!isInView || !match) return;
+    let start = 0;
+    const duration = 1200;
+    const startTime = performance.now();
+    const tick = (now: number) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      start = Math.floor(progress * target);
+      setCount(start);
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, [isInView, match, target]);
+
+  return (
+    <div ref={ref} className="text-2xl font-bold text-gray-900">
+      {match ? count : value}
+      {match && suffix}
+    </div>
+  );
+};
 
 const HomePageV2: React.FC = () => {
   return (
@@ -66,14 +96,36 @@ const HomePageV2: React.FC = () => {
               </motion.span>
 
               <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.1 }}
+                initial="hidden"
+                animate="visible"
+                variants={{
+                  hidden: {},
+                  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
+                }}
                 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight text-gray-900"
               >
-                Innovate. Automate.
+                {['Innovate.', 'Automate.'].map((word) => (
+                  <motion.span
+                    key={word}
+                    variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
+                    className="inline-block mr-3"
+                  >
+                    {word}
+                  </motion.span>
+                ))}
                 <br />
-                <span className="text-primary">Elevate</span> your business.
+                <motion.span
+                  variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
+                  className="inline-block text-primary mr-3"
+                >
+                  Elevate
+                </motion.span>
+                <motion.span
+                  variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
+                  className="inline-block"
+                >
+                  your business.
+                </motion.span>
               </motion.h1>
 
               <motion.p
@@ -109,7 +161,7 @@ const HomePageV2: React.FC = () => {
               >
                 {heroStats.map((stat) => (
                   <div key={stat.label}>
-                    <div className="text-2xl font-bold text-gray-900">{stat.value}</div>
+                    <AnimatedHeroStat value={stat.value} />
                     <div className="text-sm text-gray-500">{stat.label}</div>
                   </div>
                 ))}
@@ -125,8 +177,18 @@ const HomePageV2: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   initial={{ opacity: 0, x: 30 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.3 + index * 0.15 }}
+                  animate={{ opacity: 1, x: 0, y: [0, -8, 0] }}
+                  transition={{
+                    opacity: { duration: 0.6, delay: 0.3 + index * 0.15 },
+                    x: { duration: 0.6, delay: 0.3 + index * 0.15 },
+                    y: {
+                      duration: 3 + index * 0.4,
+                      delay: 0.9 + index * 0.15,
+                      repeat: Infinity,
+                      repeatType: 'mirror',
+                      ease: 'easeInOut',
+                    },
+                  }}
                   whileHover={{ y: -4, scale: 1.02, rotate: index % 2 === 0 ? -1 : 1 }}
                   className={`flex items-center gap-4 w-full max-w-sm rounded-2xl shadow-xl bg-gradient-to-br ${product.gradient} p-5 text-white ${
                     index % 2 === 1 ? 'self-end' : 'self-start'
@@ -454,7 +516,11 @@ const HomePageV2: React.FC = () => {
       </section>
 
       {/* Closing CTA Banner */}
-      <section className="py-20 bg-gradient-to-r from-primary to-neutral-900">
+      <motion.section
+        className="py-20 bg-gradient-to-r from-primary via-red-700 to-neutral-900 bg-[length:200%_200%]"
+        animate={{ backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }}
+        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+      >
         <div className="container text-center">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -489,7 +555,7 @@ const HomePageV2: React.FC = () => {
             </a>
           </motion.div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 };
