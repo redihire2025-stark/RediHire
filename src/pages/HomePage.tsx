@@ -64,6 +64,15 @@ const AnimatedHeroStat: React.FC<{ value: string }> = ({ value }) => {
 
 const HomePage: React.FC = () => {
   const [flagshipProduct, ...otherProducts] = [...ecosystemProducts, ...upcomingProducts];
+  const [hoveredCard, setHoveredCard] = useState<number | null>(null);
+
+  const fanCards = [
+    { p: flagshipProduct, left: 0, top: 100, rotate: -8, big: true },
+    { p: otherProducts[0], left: 15, top: 64, rotate: -3, big: false },
+    { p: otherProducts[1], left: 31, top: 36, rotate: 3, big: false },
+    { p: otherProducts[2], left: 49, top: 18, rotate: 9, big: false },
+    { p: otherProducts[3], left: 67, top: 10, rotate: 15, big: false },
+  ];
 
   return (
     <div>
@@ -82,9 +91,9 @@ const HomePage: React.FC = () => {
         </div>
 
         <div className="w-full px-4 pt-28 pb-16 md:pt-36 md:pb-24">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-10">
             {/* Left: copy */}
-            <div className="text-left lg:self-start">
+            <div className="text-left lg:w-[560px] lg:shrink-0">
               <motion.span
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -167,62 +176,58 @@ const HomePage: React.FC = () => {
               </motion.div>
             </div>
 
-            {/* Right: full product lineup, bento-style */}
-            <div className="hidden lg:grid grid-cols-2 gap-4 w-full max-w-2xl ml-auto">
-              <motion.a
-                href={flagshipProduct.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 24, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                whileHover={{ y: -4, scale: 1.015 }}
-                className={`group relative overflow-hidden col-span-2 flex items-center gap-5 rounded-2xl shadow-xl bg-gradient-to-br ${flagshipProduct.gradient} p-6 text-white`}
-              >
-                <span className="pointer-events-none absolute inset-0 -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-12" />
-                <motion.div
-                  className="bg-white rounded-xl p-3 shrink-0"
-                  whileHover={{ rotate: 360 }}
-                  transition={{ duration: 0.6 }}
-                >
-                  <img src={flagshipProduct.logo} alt={flagshipProduct.name} className="h-10 w-auto object-contain" loading="eager" decoding="async" fetchpriority="high" />
-                </motion.div>
-                <div className="min-w-0">
-                  <div className="font-bold text-lg">{flagshipProduct.name}</div>
-                  <div className="text-sm text-white/85">{flagshipProduct.tagline}</div>
-                </div>
-                <ArrowRight className="ml-auto w-5 h-5 opacity-70 shrink-0 transition-transform group-hover:translate-x-1" />
-              </motion.a>
-
-              {otherProducts.map((product, index) => (
-                <motion.a
-                  key={product.name}
-                  href={product.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 24, scale: 0.95 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.6, delay: 0.4 + index * 0.1 }}
-                  whileHover={{ y: -4, scale: 1.03 }}
-                  className={`group relative overflow-hidden flex flex-col justify-between min-h-[132px] rounded-2xl shadow-lg bg-gradient-to-br ${product.gradient} p-4 text-white ${
-                    otherProducts.length % 2 === 1 && index === otherProducts.length - 1 ? 'col-span-2' : ''
-                  }`}
-                >
-                  <span className="pointer-events-none absolute inset-0 -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-12" />
-                  {'badge' in product && product.badge && (
-                    <span className="absolute top-2.5 right-2.5 text-[10px] font-semibold bg-white/20 px-2 py-0.5 rounded-full">
-                      {product.badge}
-                    </span>
-                  )}
-                  <div className="bg-white rounded-lg p-2 w-fit">
-                    <img src={product.logo} alt={product.name} className="h-6 w-auto object-contain" loading="lazy" decoding="async" />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-sm">{product.name}</div>
-                    <div className="text-xs text-white/80 line-clamp-2">{product.tagline}</div>
-                  </div>
-                </motion.a>
-              ))}
+            {/* Right: full product lineup — overlapping fan that spreads open on hover */}
+            <div className="hidden lg:block relative flex-1 min-w-0 h-[380px]">
+              {fanCards.map((card, index) => {
+                const isHovered = hoveredCard === index;
+                const spread =
+                  hoveredCard === null ? 0 : index < hoveredCard ? -90 : index > hoveredCard ? 90 : 0;
+                return (
+                  <motion.a
+                    key={card.p.name}
+                    href={card.p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onHoverStart={() => setHoveredCard(index)}
+                    onHoverEnd={() => setHoveredCard(null)}
+                    initial={{ opacity: 0, x: -30 }}
+                    animate={{
+                      opacity: 1,
+                      x: spread,
+                      y: isHovered ? -18 : 0,
+                      rotate: isHovered ? 0 : card.rotate,
+                      scale: isHovered ? 1.08 : 1,
+                    }}
+                    transition={{ duration: 0.45, ease: 'easeOut' }}
+                    style={{ left: `${card.left}%`, top: card.top, zIndex: isHovered ? 100 : (fanCards.length - index) * 10 }}
+                    className={`group absolute overflow-hidden flex flex-col justify-between rounded-2xl shadow-2xl bg-gradient-to-br ${card.p.gradient} text-white ${
+                      card.big ? 'w-[260px] h-[170px] p-5' : 'w-[240px] h-[160px] p-4'
+                    }`}
+                  >
+                    <span className="pointer-events-none absolute inset-0 -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-12" />
+                    {'badge' in card.p && card.p.badge && (
+                      <span className="absolute top-2.5 right-2.5 text-[10px] font-semibold bg-white/20 px-2 py-0.5 rounded-full">
+                        {card.p.badge}
+                      </span>
+                    )}
+                    <div className="bg-white rounded-lg p-2 w-fit">
+                      <img
+                        src={card.p.logo}
+                        alt={card.p.name}
+                        className={card.big ? 'h-8 w-auto object-contain' : 'h-6 w-auto object-contain'}
+                        loading={card.big ? 'eager' : 'lazy'}
+                        decoding="async"
+                      />
+                    </div>
+                    <div>
+                      <div className={card.big ? 'font-bold' : 'font-semibold text-sm'}>{card.p.name}</div>
+                      <div className={card.big ? 'text-sm text-white/85' : 'text-xs text-white/80 line-clamp-2'}>
+                        {card.p.tagline}
+                      </div>
+                    </div>
+                  </motion.a>
+                );
+              })}
             </div>
           </div>
         </div>
