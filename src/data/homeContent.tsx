@@ -199,6 +199,13 @@ export const ecosystemProducts = [
     url: 'https://eatups.netlify.app/',
     gradient: 'from-orange-500 to-red-500',
   },
+  {
+    name: 'RediOps',
+    tagline: 'MCP dashboard — monitors products, databases & server health',
+    logo: '/Logo/RediOps.png',
+    url: 'https://rediops-mcp.netlify.app/status',
+    gradient: 'from-neutral-800 to-amber-600',
+  },
 ];
 
 export const upcomingProducts = [

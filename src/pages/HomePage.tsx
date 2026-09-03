@@ -67,11 +67,12 @@ const HomePage: React.FC = () => {
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
 
   const fanCards = [
-    { p: flagshipProduct, left: 0, top: 100, rotate: -8, big: true },
-    { p: otherProducts[0], left: 15, top: 64, rotate: -3, big: false },
-    { p: otherProducts[1], left: 31, top: 36, rotate: 3, big: false },
-    { p: otherProducts[2], left: 49, top: 18, rotate: 9, big: false },
-    { p: otherProducts[3], left: 67, top: 10, rotate: 15, big: false },
+    { p: flagshipProduct, left: 0, top: 92, rotate: -8, big: true },
+    { p: otherProducts[0], left: 11, top: 64, rotate: -4, big: false },
+    { p: otherProducts[1], left: 22, top: 40, rotate: 1, big: false },
+    { p: otherProducts[2], left: 34, top: 22, rotate: 6, big: false },
+    { p: otherProducts[3], left: 46, top: 8, rotate: 11, big: false },
+    { p: otherProducts[4], left: 58, top: 2, rotate: 16, big: false },
   ];
 
   return (
@@ -91,9 +92,9 @@ const HomePage: React.FC = () => {
         </div>
 
         <div className="w-full px-4 pt-28 pb-16 md:pt-36 md:pb-24">
-          <div className="flex flex-col lg:flex-row lg:items-center gap-10">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-6 xl:gap-10">
             {/* Left: copy */}
-            <div className="text-left lg:w-[560px] lg:shrink-0">
+            <div className="text-left lg:w-[420px] xl:w-[560px] lg:shrink-0">
               <motion.span
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -177,11 +178,11 @@ const HomePage: React.FC = () => {
             </div>
 
             {/* Right: full product lineup — overlapping fan that spreads open on hover */}
-            <div className="hidden lg:block relative flex-1 min-w-0 h-[380px]">
+            <div className="hidden lg:block relative flex-1 min-w-0 h-[360px]">
               {fanCards.map((card, index) => {
                 const isHovered = hoveredCard === index;
                 const spread =
-                  hoveredCard === null ? 0 : index < hoveredCard ? -90 : index > hoveredCard ? 90 : 0;
+                  hoveredCard === null ? 0 : index < hoveredCard ? -60 : index > hoveredCard ? 60 : 0;
                 return (
                   <motion.a
                     key={card.p.name}
@@ -201,7 +202,7 @@ const HomePage: React.FC = () => {
                     transition={{ duration: 0.45, ease: 'easeOut' }}
                     style={{ left: `${card.left}%`, top: card.top, zIndex: isHovered ? 100 : (fanCards.length - index) * 10 }}
                     className={`group absolute overflow-hidden flex flex-col justify-between rounded-2xl shadow-2xl bg-gradient-to-br ${card.p.gradient} text-white ${
-                      card.big ? 'w-[260px] h-[170px] p-5' : 'w-[240px] h-[160px] p-4'
+                      card.big ? 'w-[230px] h-[155px] p-4' : 'w-[200px] h-[140px] p-3.5'
                     }`}
                   >
                     <span className="pointer-events-none absolute inset-0 -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-12" />
