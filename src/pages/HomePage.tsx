@@ -79,7 +79,7 @@ const HomePage: React.FC = () => {
           <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl" />
         </div>
 
-        <div className="container px-4 pt-28 pb-16 md:pt-36 md:pb-24">
+        <div className="w-full max-w-[1600px] mx-auto px-6 lg:px-16 pt-28 pb-16 md:pt-36 md:pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left: copy */}
             <div className="text-left lg:self-start">
@@ -129,7 +129,7 @@ const HomePage: React.FC = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="text-lg text-gray-600 mb-8 max-w-xl"
+                className="text-lg text-gray-600 mb-8 max-w-2xl"
               >
                 From SAP and RPA to staffing, gaming, and digital marketing — we build the
                 technology and teams that power growing businesses, plus a family of products
@@ -189,7 +189,7 @@ const HomePage: React.FC = () => {
                     },
                   }}
                   whileHover={{ y: -4, scale: 1.04, rotate: index % 2 === 0 ? -1 : 1 }}
-                  className={`group relative overflow-hidden flex items-center gap-4 w-full max-w-sm rounded-2xl shadow-xl bg-gradient-to-br ${product.gradient} p-5 text-white ${
+                  className={`group relative overflow-hidden flex items-center gap-4 w-full max-w-md rounded-2xl shadow-xl bg-gradient-to-br ${product.gradient} p-5 text-white ${
                     index % 2 === 1 ? 'self-end' : 'self-start'
                   }`}
                 >
