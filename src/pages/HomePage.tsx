@@ -81,7 +81,7 @@ const HomePage: React.FC = () => {
           <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl" />
         </div>
 
-        <div className="w-full max-w-[1600px] mx-auto px-4 pt-28 pb-16 md:pt-36 md:pb-24">
+        <div className="w-full px-4 pt-28 pb-16 md:pt-36 md:pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left: copy */}
             <div className="text-left lg:self-start">
@@ -168,7 +168,7 @@ const HomePage: React.FC = () => {
             </div>
 
             {/* Right: full product lineup, bento-style */}
-            <div className="hidden lg:grid grid-cols-2 gap-4 w-full max-w-xl">
+            <div className="hidden lg:grid grid-cols-2 gap-4 w-full max-w-2xl ml-auto">
               <motion.a
                 href={flagshipProduct.url}
                 target="_blank"

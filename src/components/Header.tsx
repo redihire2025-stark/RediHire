@@ -52,7 +52,7 @@ export const Header: React.FC = () => {
         scrolled ? 'bg-white/90 backdrop-blur-md shadow-md' : 'bg-white/70 backdrop-blur-sm'
       }`}
     >
-      <div className="w-full max-w-[1600px] mx-auto flex items-center justify-between py-2 px-4">
+      <div className="w-full flex items-center justify-between py-2 px-4">
         <Link to="/" className="flex items-center">
           <motion.div whileHover={{ scale: 1.03 }} transition={{ duration: 0.2 }}>
             <img src="/Logo/v2logo.png" alt="Redihire Global Services" className="w-40 h-auto" loading="eager" decoding="async" fetchpriority="high" />
