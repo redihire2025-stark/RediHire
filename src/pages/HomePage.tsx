@@ -63,6 +63,8 @@ const AnimatedHeroStat: React.FC<{ value: string }> = ({ value }) => {
 };
 
 const HomePage: React.FC = () => {
+  const [flagshipProduct, ...otherProducts] = [...ecosystemProducts, ...upcomingProducts];
+
   return (
     <div>
       {/* Hero Section */}
@@ -79,7 +81,7 @@ const HomePage: React.FC = () => {
           <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl" />
         </div>
 
-        <div className="w-full max-w-[1600px] mx-auto px-6 lg:px-16 pt-28 pb-16 md:pt-36 md:pb-24">
+        <div className="w-full max-w-[1600px] mx-auto px-4 pt-28 pb-16 md:pt-36 md:pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left: copy */}
             <div className="text-left lg:self-start">
@@ -165,46 +167,59 @@ const HomePage: React.FC = () => {
               </motion.div>
             </div>
 
-            {/* Right: ecosystem preview cards */}
-            <div className="hidden lg:flex flex-col gap-5">
-              {ecosystemProducts.map((product, index) => (
+            {/* Right: full product lineup, bento-style */}
+            <div className="hidden lg:grid grid-cols-2 gap-4 w-full max-w-xl">
+              <motion.a
+                href={flagshipProduct.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 24, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                whileHover={{ y: -4, scale: 1.015 }}
+                className={`group relative overflow-hidden col-span-2 flex items-center gap-5 rounded-2xl shadow-xl bg-gradient-to-br ${flagshipProduct.gradient} p-6 text-white`}
+              >
+                <span className="pointer-events-none absolute inset-0 -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-12" />
+                <motion.div
+                  className="bg-white rounded-xl p-3 shrink-0"
+                  whileHover={{ rotate: 360 }}
+                  transition={{ duration: 0.6 }}
+                >
+                  <img src={flagshipProduct.logo} alt={flagshipProduct.name} className="h-10 w-auto object-contain" loading="eager" decoding="async" fetchpriority="high" />
+                </motion.div>
+                <div className="min-w-0">
+                  <div className="font-bold text-lg">{flagshipProduct.name}</div>
+                  <div className="text-sm text-white/85">{flagshipProduct.tagline}</div>
+                </div>
+                <ArrowRight className="ml-auto w-5 h-5 opacity-70 shrink-0 transition-transform group-hover:translate-x-1" />
+              </motion.a>
+
+              {otherProducts.map((product, index) => (
                 <motion.a
                   key={product.name}
                   href={product.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  initial={{ opacity: 0, x: 40, scale: 0.85, rotate: index % 2 === 0 ? -6 : 6 }}
-                  animate={{ opacity: 1, x: 0, scale: 1, rotate: 0, y: [0, -8, 0] }}
-                  transition={{
-                    opacity: { duration: 0.6, delay: 0.3 + index * 0.15 },
-                    x: { duration: 0.6, delay: 0.3 + index * 0.15 },
-                    scale: { duration: 0.6, delay: 0.3 + index * 0.15 },
-                    rotate: { duration: 0.6, delay: 0.3 + index * 0.15 },
-                    y: {
-                      duration: 3 + index * 0.4,
-                      delay: 0.9 + index * 0.15,
-                      repeat: Infinity,
-                      repeatType: 'mirror',
-                      ease: 'easeInOut',
-                    },
-                  }}
-                  whileHover={{ y: -4, scale: 1.04, rotate: index % 2 === 0 ? -1 : 1 }}
-                  className={`group relative overflow-hidden flex items-center gap-4 w-full max-w-md rounded-2xl shadow-xl bg-gradient-to-br ${product.gradient} p-5 text-white ${
-                    index % 2 === 1 ? 'self-end' : 'self-start'
+                  initial={{ opacity: 0, y: 24, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.6, delay: 0.4 + index * 0.1 }}
+                  whileHover={{ y: -4, scale: 1.03 }}
+                  className={`group relative overflow-hidden flex flex-col justify-between min-h-[132px] rounded-2xl shadow-lg bg-gradient-to-br ${product.gradient} p-4 text-white ${
+                    otherProducts.length % 2 === 1 && index === otherProducts.length - 1 ? 'col-span-2' : ''
                   }`}
                 >
                   <span className="pointer-events-none absolute inset-0 -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-12" />
-
-                  <motion.div
-                    className="bg-white rounded-lg p-3 shrink-0"
-                    whileHover={{ rotate: 360 }}
-                    transition={{ duration: 0.6 }}
-                  >
-                    <img src={product.logo} alt={product.name} className="h-8 w-auto object-contain" loading="eager" decoding="async" fetchpriority="high" />
-                  </motion.div>
+                  {'badge' in product && product.badge && (
+                    <span className="absolute top-2.5 right-2.5 text-[10px] font-semibold bg-white/20 px-2 py-0.5 rounded-full">
+                      {product.badge}
+                    </span>
+                  )}
+                  <div className="bg-white rounded-lg p-2 w-fit">
+                    <img src={product.logo} alt={product.name} className="h-6 w-auto object-contain" loading="lazy" decoding="async" />
+                  </div>
                   <div>
-                    <div className="font-semibold">{product.name}</div>
-                    <div className="text-sm text-white/80">{product.tagline}</div>
+                    <div className="font-semibold text-sm">{product.name}</div>
+                    <div className="text-xs text-white/80 line-clamp-2">{product.tagline}</div>
                   </div>
                 </motion.a>
               ))}

@@ -10,6 +10,8 @@ const CRITICAL_IMAGES = [
   '/Logo/Rhirepro.png',
   '/Logo/Lutti.png',
   '/Logo/Eatup.png',
+  '/Logo/Claimsense.png',
+  '/Logo/R_learn_new.png',
 ];
 
 const MAX_WAIT_MS = 2500;
