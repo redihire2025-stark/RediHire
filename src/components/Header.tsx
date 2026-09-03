@@ -53,7 +53,7 @@ export const Header: React.FC = () => {
       }`}
     >
       <div className="w-full flex items-center justify-between py-2 px-4">
-        <Link to="/" className="flex items-center">
+        <Link to="/" className="flex items-center ml-3">
           <motion.div whileHover={{ scale: 1.03 }} transition={{ duration: 0.2 }}>
             <img src="/Logo/v2logo.png" alt="Redihire Global Services" className="w-40 h-auto" loading="eager" decoding="async" fetchpriority="high" />
           </motion.div>

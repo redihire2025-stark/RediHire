@@ -208,5 +208,14 @@ export const upcomingProducts = [
     logo: '/Logo/Claimsense.png',
     url: 'https://claim-sense-ai.netlify.app/',
     gradient: 'from-blue-600 to-emerald-500',
+    badge: 'Coming Soon',
+  },
+  {
+    name: 'R Learn',
+    tagline: 'Skill-updating platform for professionals',
+    logo: '/Logo/R_learn_new.png',
+    url: 'https://r-learn-platform.netlify.app/signin',
+    gradient: 'from-indigo-600 to-violet-600',
+    badge: '75% Live',
   },
 ];

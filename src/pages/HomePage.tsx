@@ -82,7 +82,7 @@ const HomePage: React.FC = () => {
         <div className="container px-4 pt-28 pb-16 md:pt-36 md:pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left: copy */}
-            <div>
+            <div className="text-left lg:self-start">
               <motion.span
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -345,7 +345,7 @@ const HomePage: React.FC = () => {
                 className={`relative rounded-2xl p-6 text-white bg-gradient-to-br ${product.gradient} shadow-lg flex flex-col`}
               >
                 <span className="absolute top-4 right-4 text-xs font-semibold bg-white/20 px-2 py-1 rounded-full">
-                  Coming Soon
+                  {product.badge}
                 </span>
                 <div className="bg-white rounded-lg p-3 mb-4 w-fit">
                   <img src={product.logo} alt={product.name} className="h-8 w-auto object-contain"  loading="lazy" decoding="async" />
