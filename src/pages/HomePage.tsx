@@ -73,6 +73,7 @@ const HomePage: React.FC = () => {
     { p: otherProducts[2], left: 34, top: 22, rotate: 6, big: false },
     { p: otherProducts[3], left: 46, top: 8, rotate: 11, big: false },
     { p: otherProducts[4], left: 58, top: 2, rotate: 16, big: false },
+    { p: otherProducts[5], left: 69, top: 0, rotate: 20, big: false },
   ];
 
   return (
@@ -91,7 +92,7 @@ const HomePage: React.FC = () => {
           <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl" />
         </div>
 
-        <div className="w-full px-4 pt-28 pb-16 md:pt-36 md:pb-24">
+        <div className="w-full px-4 pt-8 pb-16 md:pt-10 md:pb-24">
           <div className="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-6 xl:gap-10">
             {/* Left: copy */}
             <div className="text-left lg:w-[420px] xl:w-[560px] lg:shrink-0">
@@ -178,7 +179,7 @@ const HomePage: React.FC = () => {
             </div>
 
             {/* Right: full product lineup — overlapping fan that spreads open on hover */}
-            <div className="hidden lg:block relative flex-1 min-w-0 h-[360px]">
+            <div className="hidden lg:block relative flex-1 min-w-0 h-[360px] isolate">
               {fanCards.map((card, index) => {
                 const isHovered = hoveredCard === index;
                 const spread =
@@ -453,17 +454,66 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Story + Testimonials Section */}
-      <section className="section bg-gray-50">
+      <section className="section relative overflow-hidden bg-gray-50">
+        <div className="absolute inset-0 -z-10">
+          <div className="absolute -top-24 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 -left-24 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl" />
+        </div>
+
         <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
               viewport={{ once: true }}
-              className="bg-white p-8 rounded-lg shadow-sm order-2 lg:order-1"
+              className="order-1"
             >
-              <h3 className="text-2xl font-bold mb-6 text-center">What Our Clients Say</h3>
+              <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary font-medium text-sm mb-5">
+                Our Journey
+              </span>
+              <h2 className="text-3xl md:text-4xl font-bold mb-6 text-gray-900">
+                Our <span className="text-primary">Story</span>
+              </h2>
+              <p className="text-gray-600 mb-4 leading-relaxed">
+                Founded in 2024, REDIHIRE was established with a vision to bridge the gap between talent, technology, and opportunity. We specialize in SAP services, RPA automation, digital transformation, staffing, and full-scale web and app development, empowering organizations to achieve operational excellence.
+              </p>
+              <p className="text-gray-600 mb-4 leading-relaxed">
+                At REDIHIRE, we don't just connect talent with the right opportunities — we also drive innovation through end-to-end project development and digital marketing strategies that enhance visibility and growth. Our creative division leads in next-gen gaming development, crafting immersive and cutting-edge experiences powered by the latest technologies.
+              </p>
+              <p className="text-gray-600 mb-8 leading-relaxed">
+                Driven by innovation and a commitment to excellence, we empower businesses and individuals to thrive in the digital era — shaping the future through smart automation, digital innovation, and strategic workforce solutions.
+              </p>
+
+              <div className="flex flex-wrap gap-x-10 gap-y-4 mb-8">
+                {[
+                  { value: '2024', label: 'Founded' },
+                  { value: '6+', label: 'Products Built' },
+                  { value: '12+', label: 'Global Clients' },
+                ].map((item) => (
+                  <div key={item.label}>
+                    <div className="text-2xl font-bold text-gray-900">{item.value}</div>
+                    <div className="text-sm text-gray-500">{item.label}</div>
+                  </div>
+                ))}
+              </div>
+
+              <a href="/about" className="btn btn-primary inline-flex items-center">
+                Learn More About Us <ArrowRight className="ml-2 w-4 h-4" />
+              </a>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+              className="order-2"
+            >
+              <div className="flex items-center gap-3 mb-6 justify-center lg:justify-start">
+                <span className="h-px w-8 bg-primary/40" />
+                <h3 className="text-2xl font-bold text-gray-900">What Our Clients Say</h3>
+              </div>
 
               <Swiper
                 modules={[Pagination, Autoplay]}
@@ -471,6 +521,7 @@ const HomePage: React.FC = () => {
                 autoplay={{ delay: 5000, disableOnInteraction: false }}
                 spaceBetween={30}
                 slidesPerView={1}
+                className="testimonial-swiper pb-12"
               >
                 {testimonials.map((testimonial, index) => (
                   <SwiperSlide key={index}>
@@ -485,28 +536,6 @@ const HomePage: React.FC = () => {
                   </SwiperSlide>
                 ))}
               </Swiper>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-              className="order-1 lg:order-2"
-            >
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">Our Story</h2>
-              <p className="text-gray-600 mb-4">
-                Founded in 2024, REDIHIRE was established with a vision to bridge the gap between talent, technology, and opportunity. We specialize in SAP services, RPA automation, digital transformation, staffing, and full-scale web and app development, empowering organizations to achieve operational excellence.
-              </p>
-              <p className="text-gray-600 mb-4">
-                At REDIHIRE, we don't just connect talent with the right opportunities — we also drive innovation through end-to-end project development and digital marketing strategies that enhance visibility and growth. Our creative division leads in next-gen gaming development, crafting immersive and cutting-edge experiences powered by the latest technologies.
-              </p>
-              <p className="text-gray-600 mb-10">
-                Driven by innovation and a commitment to excellence, we empower businesses and individuals to thrive in the digital era — shaping the future through smart automation, digital innovation, and strategic workforce solutions.
-              </p>
-              <a href="/about" className="btn btn-primary">
-                Learn More About Us
-              </a>
             </motion.div>
           </div>
         </div>

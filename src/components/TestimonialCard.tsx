@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Star } from 'lucide-react';
+import { Star, Quote } from 'lucide-react';
 
 interface TestimonialCardProps {
   name: string;
@@ -21,35 +21,41 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
 }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
+      initial={{ opacity: 0, scale: 0.94 }}
       whileInView={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5 }}
       viewport={{ once: true }}
-      className="bg-white rounded-lg shadow-lg p-6 h-full"
+      className="relative bg-white rounded-3xl shadow-xl shadow-gray-200/60 border border-gray-100 p-8 h-full overflow-hidden"
     >
-      <div className="flex items-center mb-4">
-        <img
-          src={imageUrl}
-          alt={name}
-          className="w-16 h-16 rounded-full object-cover mr-4"
-         loading="lazy" decoding="async" />
-        <div>
-          <h3 className="font-bold text-lg">{name}</h3>
-          <p className="text-gray-600 text-sm">{role}, {company}</p>
-        </div>
-      </div>
-      
-      <div className="flex mb-4">
+      <Quote className="absolute -top-2 -right-2 w-24 h-24 text-primary/5 rotate-6" strokeWidth={1} />
+
+      <div className="relative flex mb-5">
         {[...Array(5)].map((_, i) => (
           <Star
             key={i}
             size={16}
-            className={i < rating ? "text-yellow-500 fill-yellow-500" : "text-gray-300"}
+            className={i < rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-200 fill-gray-200'}
           />
         ))}
       </div>
-      
-      <p className="text-gray-700 italic">"{testimonial}"</p>
+
+      <p className="relative text-gray-700 leading-relaxed mb-8">&ldquo;{testimonial}&rdquo;</p>
+
+      <div className="relative flex items-center pt-6 border-t border-gray-100">
+        <div className="p-0.5 rounded-full bg-gradient-to-br from-primary to-purple-500 mr-4">
+          <img
+            src={imageUrl}
+            alt={name}
+            className="w-12 h-12 rounded-full object-cover border-2 border-white"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div>
+          <h3 className="font-bold text-gray-900">{name}</h3>
+          <p className="text-gray-500 text-sm">{role}, {company}</p>
+        </div>
+      </div>
     </motion.div>
   );
 };

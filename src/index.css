@@ -166,3 +166,19 @@ h1, h2, h3, h4, h5, h6 {
 .overlay-content {
   @apply w-full max-w-4xl p-8 bg-white rounded-lg shadow-2xl;
 }
+
+/* Testimonial swiper pagination */
+.testimonial-swiper .swiper-pagination-bullet {
+  background: #9CA3AF;
+  opacity: 0.4;
+  width: 8px;
+  height: 8px;
+  transition: all 0.3s ease;
+}
+
+.testimonial-swiper .swiper-pagination-bullet-active {
+  background: var(--primary);
+  opacity: 1;
+  width: 24px;
+  border-radius: 9999px;
+}

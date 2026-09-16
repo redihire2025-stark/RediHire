@@ -206,6 +206,13 @@ export const ecosystemProducts = [
     url: 'https://rediops-mcp.netlify.app/status',
     gradient: 'from-neutral-800 to-amber-600',
   },
+  {
+    name: 'TalentLens',
+    tagline: 'Resume ATS scorer & JD match checker',
+    logo: '/Logo/TalentLens.png',
+    url: 'https://talentlensats.netlify.app/',
+    gradient: 'from-violet-600 to-purple-500',
+  },
 ];
 
 export const upcomingProducts = [
