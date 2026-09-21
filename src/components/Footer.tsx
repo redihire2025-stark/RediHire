@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
+import { ecosystemProducts, upcomingProducts } from '../data/homeContent';
 
 const quickLinks = [
   { name: 'Home', path: '/' },
@@ -19,13 +20,12 @@ const serviceLinks = [
   { name: 'Web & App Development', path: '/services/web-app-development' },
   { name: 'Staffing', path: '/services/staffing' },
   { name: 'Digital Marketing', path: '/services/digital-marketing' },
+  { name: 'Payroll Services', path: '/services/payroll-services' },
 ];
 
-const ecosystemLinks = [
-  { name: 'RhirePro', url: 'https://www.rhirepro.com/' },
-  { name: 'Lutii Studios', url: 'https://www.luttistudios.in' },
-  { name: 'EatUp', url: 'https://eatups.netlify.app/' },
-];
+const allProducts = [...ecosystemProducts, ...upcomingProducts];
+const FOOTER_PRODUCT_LIMIT = 4;
+const ecosystemLinks = allProducts.slice(0, FOOTER_PRODUCT_LIMIT).map(({ name, url }) => ({ name, url }));
 
 const socials = [
   { icon: Facebook, url: 'https://www.facebook.com/share/19jUuJv7x1/?mibextid=wwXIfr' },
@@ -114,6 +114,16 @@ export const Footer: React.FC = () => {
                   </a>
                 </li>
               ))}
+              {allProducts.length > FOOTER_PRODUCT_LIMIT && (
+                <li>
+                  <a
+                    href="/#ecosystem"
+                    className="inline-flex items-center text-primary hover:text-white transition-colors text-sm font-medium"
+                  >
+                    View all products
+                  </a>
+                </li>
+              )}
             </ul>
 
             <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-gray-300">Contact</h3>

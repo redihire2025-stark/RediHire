@@ -11,7 +11,7 @@ interface LocationCardProps {
 const LocationCard: React.FC<LocationCardProps> = ({ name, imageUrl, delay = 0 }) => {
   // Determine the text based on location
   const locationText =
-    name.toLowerCase() === 'usa'
+    ['usa', 'mangalagiri'].includes(name.toLowerCase())
       ? 'Coming soon !!'
       : 'We are here & we serve here';
 

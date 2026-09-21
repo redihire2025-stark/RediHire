@@ -1,4 +1,4 @@
-import { Users, Code, Gamepad2, BarChart3, TrendingUp, Cpu, Server } from 'lucide-react';
+import { Users, Code, Gamepad2, BarChart3, TrendingUp, Cpu, Server, Wallet } from 'lucide-react';
 
 export const serviceDetails = {
   'staffing': {
@@ -272,6 +272,61 @@ export const serviceDetails = {
         title: 'Why Choose RediHire?',
         description:
           'Proven expertise in automation, rapid deployment (4–8 weeks), cost-effective models, and scalable enterprise automation programs.',
+      },
+    ],
+  },
+  'payroll-services': {
+    title: 'Payroll Services',
+    description:
+      'Accurate, compliant, and on-time payroll management so you can focus on growing your business while RediHire handles the complexities of pay, tax, and compliance.',
+    icon: <Wallet className="w-full h-full" />,
+    imageUrl:
+      'https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    longDescription:
+      'RediHire Global Services offers end-to-end payroll management solutions that ensure your employees are paid accurately and on time, every time. We manage the full payroll lifecycle — from processing and statutory compliance to tax filing and reporting — so your HR and finance teams can focus on strategic priorities instead of administrative overhead. Our payroll experts stay current with evolving regulations, minimizing compliance risk while giving you complete visibility into your payroll operations.',
+    benefits: [
+      'Accurate, on-time payroll processing every cycle',
+      'Reduced compliance risk with up-to-date statutory knowledge',
+      'Significant reduction in payroll administration overhead',
+      'Secure handling of sensitive employee and payment data',
+      'Scalable support for growing and multi-location teams',
+      'Transparent reporting and audit-ready documentation',
+    ],
+    offerings: [
+      {
+        title: 'Payroll Processing',
+        description:
+          'End-to-end payroll cycle management, including salary computation, disbursement, and payslip generation.',
+      },
+      {
+        title: 'Statutory Compliance',
+        description:
+          'Manage PF, ESI, Professional Tax, TDS, and other statutory obligations to keep your business fully compliant.',
+      },
+      {
+        title: 'Tax Filing & Deductions',
+        description:
+          'Accurate tax computation, deduction management, and timely filing to avoid penalties and ensure compliance.',
+      },
+      {
+        title: 'Employee Benefits Administration',
+        description:
+          'Manage benefits, reimbursements, and deductions as part of a seamless payroll experience.',
+      },
+      {
+        title: 'Multi-State & Multi-Country Payroll',
+        description:
+          'Handle payroll complexity across multiple states or countries with localized compliance expertise.',
+      },
+      {
+        title: 'Contractor & Freelancer Payments',
+        description:
+          'Streamlined payment processing and documentation for contract and freelance workforce.',
+      },
+      {
+        title: 'Payroll Audits & Reconciliation',
+        description:
+          'Regular audits and reconciliation to ensure accuracy, transparency, and audit readiness.',
       },
     ],
   },

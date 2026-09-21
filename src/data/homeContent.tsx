@@ -3,7 +3,8 @@ import {
   BarChart, Shield, Clock, Users2, Award, ThumbsUp,
   Database,
   Cpu,
-  Megaphone
+  Megaphone,
+  Wallet
 } from 'lucide-react';
 
 export const services = [
@@ -62,6 +63,14 @@ export const services = [
     imageUrl:
       'https://images.unsplash.com/photo-1556761175-4b46a572b786?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
     link: '/services/digital-marketing',
+  },
+  {
+    title: 'Payroll Services',
+    description: 'Accurate, compliant, and on-time payroll management handled end-to-end so you can focus on your business.',
+    icon: <Wallet className="w-full h-full" />,
+    imageUrl:
+      'https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    link: '/services/payroll-services',
   },
 ];
 

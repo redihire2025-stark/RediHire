@@ -1,4 +1,4 @@
-import { Users, Code, Gamepad2, BarChart3, TrendingUp, Cpu, Server } from 'lucide-react';
+import { Users, Code, Gamepad2, BarChart3, TrendingUp, Cpu, Server, Wallet } from 'lucide-react';
 
 export const servicesList = [
   {
@@ -102,6 +102,25 @@ export const servicesList = [
       'Contract Staffing',
       'HeadHunting',
       'End-to-End Staffing Solutions',
+    ],
+  },
+  {
+    id: 'payroll-services',
+    title: 'Payroll Services',
+    description:
+      'Accurate, compliant, and on-time payroll management so you can focus on growing your business while RediHire handles the complexities of pay, tax, and compliance.',
+    icon: <Wallet className="w-full h-full" />,
+    imageUrl:
+      'https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    features: [
+      'Payroll Processing',
+      'Statutory Compliance (PF, ESI, PT, TDS)',
+      'Tax Filing & Deductions',
+      'Employee Benefits Administration',
+      'Payslip & Reports Generation',
+      'Multi-State & Multi-Country Payroll',
+      'Contractor & Freelancer Payments',
+      'Payroll Audits & Reconciliation',
     ],
   },
   {

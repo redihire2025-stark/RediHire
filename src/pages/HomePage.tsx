@@ -310,7 +310,7 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Ecosystem Section */}
-      <section className="section">
+      <section id="ecosystem" className="section">
         <div className="container">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
