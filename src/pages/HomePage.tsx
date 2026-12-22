@@ -80,7 +80,7 @@ const HomePage: React.FC = () => {
           <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl" />
         </div>
 
-        <div className="w-full px-4 pt-8 pb-16 md:pt-10 md:pb-24">
+        <div className="w-full px-4 lg:pl-12 xl:pl-16 pt-8 pb-16 md:pt-10 md:pb-24">
           <div className="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-6 xl:gap-10">
             {/* Left: copy */}
             <div className="text-left lg:w-[420px] xl:w-[560px] lg:shrink-0">
