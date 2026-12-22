@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { ecosystemProducts, upcomingProducts } from '../data/homeContent';
@@ -21,25 +21,61 @@ const HeroBento: React.FC = () => {
   const all = [...ecosystemProducts, ...upcomingProducts];
   const products = order.map((name) => all.find((p) => p.name === name)!).filter(Boolean);
 
+  // One card at a time lifts and shines; the visitor's pointer or keyboard takes over.
+  const [spot, setSpot] = useState(-1);
+  const [held, setHeld] = useState<number | null>(null);
+  useEffect(() => {
+    if (reduceMotion || held !== null) return;
+    const timer = window.setInterval(() => setSpot((i) => (i + 1) % order.length), 2200);
+    return () => window.clearInterval(timer);
+  }, [reduceMotion, held]);
+
+  // Tilt the card towards the pointer and move a soft light with it.
+  const follow = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (reduceMotion) return;
+    const card = event.currentTarget;
+    const box = card.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width;
+    const y = (event.clientY - box.top) / box.height;
+    card.style.setProperty('--rx', `${(0.5 - y) * 8}deg`);
+    card.style.setProperty('--ry', `${(x - 0.5) * 8}deg`);
+    card.style.setProperty('--mx', `${x * 100}%`);
+    card.style.setProperty('--my', `${y * 100}%`);
+  };
+  const release = (card: HTMLAnchorElement) => {
+    card.style.setProperty('--rx', '0deg');
+    card.style.setProperty('--ry', '0deg');
+    setHeld(null);
+  };
+
   return (
     <div className="hidden lg:grid flex-1 min-w-0 max-w-[760px] mx-auto grid-cols-2 grid-rows-4 gap-3 h-[568px]">
       {products.map((product, index) => {
         const tile = tiles[product.name];
         const main = index === 0;
         const badge = 'badge' in product;
+        const on = !reduceMotion && (held === index || (held === null && spot === index));
         return (
           <motion.div
             key={product.name}
-            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.08 * index }}
+            initial={reduceMotion ? false : { opacity: 0, y: 36, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ type: 'spring', stiffness: 160, damping: 16, delay: 0.1 * index }}
             className={`min-w-0 min-h-0 ${main ? 'row-span-2' : ''}`}
           >
             <a
               href={product.url}
               target="_blank"
               rel="noopener noreferrer"
-              className={`group relative flex h-full overflow-hidden rounded-3xl transition duration-300 hover:shadow-xl motion-safe:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 ${
+              onMouseEnter={() => setHeld(index)}
+              onMouseMove={follow}
+              onMouseLeave={(e) => release(e.currentTarget)}
+              onFocus={() => setHeld(index)}
+              onBlur={(e) => release(e.currentTarget)}
+              style={{
+                transform: `perspective(800px) translateY(${on ? -6 : 0}px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))`,
+              }}
+              className={`group relative flex h-full overflow-hidden rounded-3xl transition duration-300 ${on ? 'shadow-xl' : ''} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 ${
                 main
                   ? 'flex-col justify-between p-6 text-white bg-gradient-to-br from-red-600 via-red-900 to-neutral-950'
                   : `items-center gap-3 p-3 xl:gap-3.5 xl:p-4 text-gray-900 border border-gray-900/10 ${tile.tint}`
@@ -47,19 +83,41 @@ const HeroBento: React.FC = () => {
             >
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute rounded-full transition-transform duration-500 motion-safe:group-hover:scale-125 ${
+                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 motion-safe:group-hover:opacity-100"
+                style={{
+                  background: `radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,${main ? 0.18 : 0.7}), transparent 55%)`,
+                }}
+              />
+              {on && (
+                <motion.span
+                  aria-hidden="true"
+                  initial={{ x: '-160%' }}
+                  animate={{ x: '260%' }}
+                  transition={{ duration: 1, ease: 'easeInOut' }}
+                  className={`pointer-events-none absolute inset-y-0 left-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent to-transparent ${
+                    main ? 'via-white/25' : 'via-white/80'
+                  }`}
+                />
+              )}
+              <motion.span
+                aria-hidden="true"
+                animate={{ scale: on ? 1.3 : 1 }}
+                transition={{ duration: 0.5 }}
+                className={`pointer-events-none absolute rounded-full ${
                   main ? '-right-24 -top-24 w-64 h-64 border-[34px] border-white/10' : `-right-12 -bottom-14 w-32 h-32 opacity-10 ${tile.solid}`
                 }`}
               />
               <span
                 aria-hidden="true"
-                className={`absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-white transition-transform motion-safe:group-hover:rotate-45 ${
+                className={`absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-white transition-transform duration-300 ${on ? 'rotate-45 scale-110' : ''} ${
                   main ? 'text-red-700' : tile.text
                 }`}
               >
                 <ArrowUpRight className="h-4 w-4" />
               </span>
-              <span
+              <motion.span
+                animate={reduceMotion ? undefined : { y: [0, -5, 0] }}
+                transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut', delay: 0.35 * index }}
                 className={`relative flex shrink-0 items-center justify-center rounded-2xl bg-white shadow-md ${
                   main ? 'h-[76px] w-28' : 'h-14 w-[72px] xl:h-[68px] xl:w-[92px]'
                 }`}
@@ -71,7 +129,7 @@ const HeroBento: React.FC = () => {
                   loading={main ? 'eager' : 'lazy'}
                   decoding="async"
                 />
-              </span>
+              </motion.span>
               <span className={`relative flex min-w-0 flex-col items-start ${main ? 'gap-2' : 'gap-0.5'}`}>
                 <span
                   className={
