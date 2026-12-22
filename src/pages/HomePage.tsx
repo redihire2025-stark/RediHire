@@ -6,6 +6,7 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import ServiceCard from '../components/ServiceCard';
 import FeatureCard from '../components/FeatureCard';
+import HeroBento from '../components/HeroBento';
 import StatCounter from '../components/StatCounter';
 import TestimonialCard from '../components/TestimonialCard';
 import LocationCard from '../components/LocationCard';
@@ -63,19 +64,6 @@ const AnimatedHeroStat: React.FC<{ value: string }> = ({ value }) => {
 };
 
 const HomePage: React.FC = () => {
-  const [flagshipProduct, ...otherProducts] = [...ecosystemProducts, ...upcomingProducts];
-  const [hoveredCard, setHoveredCard] = useState<number | null>(null);
-
-  const fanCards = [
-    { p: flagshipProduct, left: 0, top: 92, rotate: -8, big: true },
-    { p: otherProducts[0], left: 11, top: 64, rotate: -4, big: false },
-    { p: otherProducts[1], left: 22, top: 40, rotate: 1, big: false },
-    { p: otherProducts[2], left: 34, top: 22, rotate: 6, big: false },
-    { p: otherProducts[3], left: 46, top: 8, rotate: 11, big: false },
-    { p: otherProducts[4], left: 58, top: 2, rotate: 16, big: false },
-    { p: otherProducts[5], left: 69, top: 0, rotate: 20, big: false },
-  ];
-
   return (
     <div>
       {/* Hero Section */}
@@ -92,7 +80,7 @@ const HomePage: React.FC = () => {
           <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl" />
         </div>
 
-        <div className="w-full px-4 pt-8 pb-16 md:pt-10 md:pb-24">
+        <div className="w-full px-4 lg:pl-12 xl:pl-16 pt-8 pb-16 md:pt-10 md:pb-24">
           <div className="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-6 xl:gap-10">
             {/* Left: copy */}
             <div className="text-left lg:w-[420px] xl:w-[560px] lg:shrink-0">
@@ -178,59 +166,8 @@ const HomePage: React.FC = () => {
               </motion.div>
             </div>
 
-            {/* Right: full product lineup — overlapping fan that spreads open on hover */}
-            <div className="hidden lg:block relative flex-1 min-w-0 h-[360px] isolate">
-              {fanCards.map((card, index) => {
-                const isHovered = hoveredCard === index;
-                const spread =
-                  hoveredCard === null ? 0 : index < hoveredCard ? -60 : index > hoveredCard ? 60 : 0;
-                return (
-                  <motion.a
-                    key={card.p.name}
-                    href={card.p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onHoverStart={() => setHoveredCard(index)}
-                    onHoverEnd={() => setHoveredCard(null)}
-                    initial={{ opacity: 0, x: -30 }}
-                    animate={{
-                      opacity: 1,
-                      x: spread,
-                      y: isHovered ? -18 : 0,
-                      rotate: isHovered ? 0 : card.rotate,
-                      scale: isHovered ? 1.08 : 1,
-                    }}
-                    transition={{ duration: 0.45, ease: 'easeOut' }}
-                    style={{ left: `${card.left}%`, top: card.top, zIndex: isHovered ? 100 : (fanCards.length - index) * 10 }}
-                    className={`group absolute overflow-hidden flex flex-col justify-between rounded-2xl shadow-2xl bg-gradient-to-br ${card.p.gradient} text-white ${
-                      card.big ? 'w-[230px] h-[155px] p-4' : 'w-[200px] h-[140px] p-3.5'
-                    }`}
-                  >
-                    <span className="pointer-events-none absolute inset-0 -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-12" />
-                    {'badge' in card.p && card.p.badge && (
-                      <span className="absolute top-2.5 right-2.5 text-[10px] font-semibold bg-white/20 px-2 py-0.5 rounded-full">
-                        {card.p.badge}
-                      </span>
-                    )}
-                    <div className="bg-white rounded-lg p-2 w-fit">
-                      <img
-                        src={card.p.logo}
-                        alt={card.p.name}
-                        className={card.big ? 'h-8 w-auto object-contain' : 'h-6 w-auto object-contain'}
-                        loading={card.big ? 'eager' : 'lazy'}
-                        decoding="async"
-                      />
-                    </div>
-                    <div>
-                      <div className={card.big ? 'font-bold' : 'font-semibold text-sm'}>{card.p.name}</div>
-                      <div className={card.big ? 'text-sm text-white/85' : 'text-xs text-white/80 line-clamp-2'}>
-                        {card.p.tagline}
-                      </div>
-                    </div>
-                  </motion.a>
-                );
-              })}
-            </div>
+            {/* Right: full product lineup */}
+            <HeroBento />
           </div>
         </div>
 
